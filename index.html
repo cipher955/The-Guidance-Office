@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Ministry 1 — The Guidance Office</title>
+<style>
+:root{
+  --bg:#12140e; --panel:#1b1e15; --panel2:#23271b; --line:#3a4030;
+  --paper:#ded5b8; --paper2:#d2c8a8; --ink:#231f15; --red:#8e2f2f;
+  --gold:#b9a05a; --dim:#8d9078; --green:#7d8a5a; --blue:#6a7f8a;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:#c9c6b0;
+  font-family:Georgia,'Times New Roman',serif;
+  display:flex;flex-direction:column;min-height:100vh;
+}
+/* ---------- HEADER ---------- */
+header{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  padding:10px 16px;background:linear-gradient(#1f2318,#171a11);
+  border-bottom:2px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.seal{
+  width:38px;height:38px;border-radius:50%;border:2px solid var(--red);
+  color:var(--red);display:grid;place-items:center;font-size:18px;
+  background:radial-gradient(circle at 30% 30%,#2a2018,#1a1611);
+  box-shadow:0 0 0 2px #1a1611 inset;
+}
+.t1{font-size:15px;letter-spacing:3px;color:var(--gold);font-weight:bold}
+.t2{font-size:10px;letter-spacing:1.5px;color:var(--dim)}
+.stats{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
+.stat{
+  border:1px solid var(--line);background:var(--panel);padding:5px 12px;
+  min-width:96px;text-align:center;
+}
+.stat .lbl{display:block;font-size:9px;letter-spacing:1.5px;color:var(--dim)}
+.stat .val{display:block;font-size:17px;color:var(--gold);font-family:'Courier New',monospace;font-weight:bold}
+.toggles{display:flex;gap:12px;font-size:12px;color:var(--dim)}
+.toggles label{display:flex;align-items:center;gap:4px;cursor:pointer;user-select:none}
+.toggles input{accent-color:var(--gold)}
+.prestige{
+  border:1px solid var(--red);background:#2a1515;color:#e6b0b0;
+  font-family:Georgia,serif;font-size:11px;letter-spacing:1.5px;
+  padding:6px 12px;cursor:pointer;
+}
+.prestige:hover{background:var(--red);color:#fff}
+.prestige[hidden]{display:none}
+/* ---------- LAYOUT ---------- */
+main{
+  display:grid;grid-template-columns:240px 1fr 250px;
+  gap:14px;padding:14px;flex:1;min-height:0;
+}
+aside{
+  background:var(--panel);border:1px solid var(--line);padding:12px;
+  overflow-y:auto;font-size:12px;
+}
+aside h2{
+  margin:0 0 10px;font-size:12px;letter-spacing:2px;color:var(--gold);
+  border-bottom:1px solid var(--line);padding-bottom:6px;
+}
+aside h2 span{color:var(--dim);font-size:9px;letter-spacing:1px;display:block;margin-top:2px}
+/* ---------- LEDGER ---------- */
+.bar{margin-bottom:14px}
+.bar .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}
+.bar .zh{font-size:14px;color:#d8d4bc}
+.bar .py{font-size:9px;color:var(--dim);margin-left:5px}
+.bar .en{font-size:9px;color:var(--dim);letter-spacing:1px}
+.bar .num{font-family:'Courier New',monospace;font-size:13px;color:var(--gold)}
+.track{height:9px;background:#0d0f0a;border:1px solid #2c3223;position:relative}
+.fill{height:100%;transition:width .35s ease}
+.fill.low{background:#8e2f2f}
+.fill.mid{background:#9a8a3f}
+.fill.ok{background:#6f8a4f}
+.note{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-size:10px;line-height:1.5;color:var(--dim)}
+/* ---------- DESK ---------- */
+#desk{display:flex;flex-direction:column;min-height:0}
+.stack-label{
+  font-size:10px;letter-spacing:2px;color:var(--dim);margin-bottom:8px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.stack-label b{color:var(--gold)}
+.paper{
+  background:var(--paper);color:var(--ink);padding:22px 26px;
+  font-family:'Courier New',monospace;overflow-y:auto;flex:1;
+  box-shadow:0 6px 20px rgba(0,0,0,.5), 0 0 0 1px #000 inset;
+  background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0 1px,transparent 1px 28px);
+  position:relative;
+}
+.doc-head{border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:14px}
+.doc-title{font-size:20px;font-weight:bold;letter-spacing:1px}
+.doc-py{font-size:11px;color:var(--red);margin-top:2px}
+.doc-en{font-size:11px;color:#5a5340;font-style:italic;margin-top:2px}
+.doc-meta{font-size:10px;color:#6b644e;margin-top:8px;letter-spacing:1px}
+.doc-body{margin-bottom:16px}
+.line{margin-bottom:11px;padding-left:6px;border-left:2px solid rgba(35,31,21,.15)}
+.line .py{font-size:10px;color:var(--red);letter-spacing:.3px}
+.line .zh{font-size:17px;line-height:1.5}
+.line .en{font-size:11px;color:#5a5340;font-style:italic;margin-top:2px}
+.doc-options{display:grid;gap:8px;margin-top:6px}
+.stamp{
+  display:block;width:100%;text-align:left;cursor:pointer;
+  border:2px solid var(--ink);background:rgba(0,0,0,.04);
+  padding:9px 12px;font-family:'Courier New',monospace;color:var(--ink);
+  transition:all .12s ease;
+}
+.stamp:hover{background:var(--ink);color:var(--paper);transform:translateX(3px)}
+.stamp .sz{font-size:15px;font-weight:bold;display:block}
+.stamp .sp{font-size:10px;color:var(--red);display:block}
+.stamp:hover .sp{color:#d9b0b0}
+.stamp .se{font-size:10px;font-style:italic;color:#5a5340;display:block}
+.stamp:hover .se{color:#cbbfa0}
+/* ---------- RESULT ---------- */
+.result{border-top:2px solid var(--ink);padding-top:14px;margin-top:6px}
+.stampmark{
+  display:inline-block;border:3px solid var(--red);color:var(--red);
+  padding:4px 14px;font-size:16px;letter-spacing:3px;font-weight:bold;
+  transform:rotate(-4deg);margin-bottom:12px;font-family:Georgia,serif;
+}
+.fb-zh{font-size:15px;line-height:1.5}
+.fb-en{font-size:11px;color:#5a5340;font-style:italic;margin-top:2px}
+.deltas{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{
+  font-size:11px;padding:3px 8px;border:1px solid var(--ink);
+  font-family:'Courier New',monospace;
+}
+.chip.up{background:#4f6b3a;color:#e8f0dd;border-color:#4f6b3a}
+.chip.down{background:#7a2f2f;color:#f0dddd;border-color:#7a2f2f}
+.gain{font-size:12px;color:#5a5340;margin-bottom:12px}
+.gain b{color:var(--ink)}
+.nextbtn{
+  border:2px solid var(--ink);background:var(--ink);color:var(--paper);
+  padding:9px 20px;font-family:'Courier New',monospace;font-size:14px;
+  cursor:pointer;letter-spacing:1px;
+}
+.nextbtn:hover{background:var(--red);border-color:var(--red)}
+/* ---------- RULEBOOK ---------- */
+.gloss{margin-bottom:12px}
+.gloss h3{font-size:11px;letter-spacing:1px;color:var(--gold);margin:0 0 6px;font-weight:normal}
+.gitem{display:flex;justify-content:space-between;gap:6px;padding:3px 0;border-bottom:1px dotted #2c3223}
+.gitem .gz{color:#d8d4bc;font-size:13px}
+.gitem .gp{color:var(--dim);font-size:9px;display:block}
+.gitem .ge{color:var(--dim);font-size:10px;text-align:right;max-width:110px}
+.hint{
+  margin-top:10px;padding:8px;border:1px dashed var(--line);
+  font-size:10px;line-height:1.5;color:var(--dim);background:#0f110b;
+}
+/* ---------- TOAST ---------- */
+#toast{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#2a1c1c;border:1px solid var(--red);color:#e8c0c0;
+  padding:8px 16px;font-size:12px;letter-spacing:1px;opacity:0;
+  transition:all .3s ease;pointer-events:none;z-index:50;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:920px){
+  main{grid-template-columns:1fr}
+  aside{max-height:220px}
+  .stats{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="seal">★</div>
+    <div>
+      <div class="t1">MINISTRY 1</div>
+      <div class="t2">THE GUIDANCE OFFICE · 指导办公室</div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="lbl">CAREER POINTS</span><span class="val" id="cp">0</span></div>
+    <div class="stat"><span class="lbl">MULTIPLIER</span><span class="val" id="mult">×1.0</span></div>
+    <div class="stat"><span class="lbl">MINISTRY INDEX</span><span class="val" id="idx">500</span></div>
+    <div class="stat"><span class="lbl">STAMPED</span><span class="val" id="stamped">0</span></div>
+  </div>
+  <div class="toggles">
+    <label><input type="checkbox" id="pyT" checked> 拼音</label>
+    <label><input type="checkbox" id="enT"> English</label>
+  </div>
+  <button id="prestige" class="prestige" hidden>重组 REORGANIZE</button>
+</header>
+
+<main>
+  <aside id="ledger">
+    <h2>部内账本 <span>MINISTRY LEDGER</span></h2>
+    <div id="bars"></div>
+    <div class="note">平衡四项指标。任何一项跌到 0，上级会调查你的办公室。<br><br>BEST INDEX: <b id="best">500</b></div>
+  </aside>
+
+  <section id="desk">
+    <div class="stack-label">
+      <span>今日文件 · <b>DAILY DOSSIER</b></span>
+      <span id="counter"></span>
+    </div>
+    <div id="paper" class="paper"></div>
+  </section>
+
+  <aside id="rulebook">
+    <h2>手册 <span>RULEBOOK</span></h2>
+    <div class="gloss" id="gloss"></div>
+    <div class="hint" id="hint">阅读文件。选择一项。观察账本。</div>
+  </aside>
+</main>
+
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   CONTENT — 30 dossiers, A1→A2 Mandarin
+   t = title [zh, pinyin, en]
+   l = lines [zh, pinyin, en]
+   o = options {z, p, e, m:{prod,res,comp,guid}, f:[zh,en]}
+   ============================================================ */
+const DOSSIERS = [
+{t:["粮食分配申请","Liángshi fēnpèi shēnqǐng","Grain Allocation Request"],
+ l:[["皇后区申请四百吨粮食。","Huánghòu Qū shēnqǐng sìbǎi dūn liángshi.","Queens District requests 400 tons of grain."],
+    ["布鲁克林申请三百吨粮食。","Bùlǔkèlín shēnqǐng sānbǎi dūn liángshi.","Brooklyn requests 300 tons of grain."],
+    ["皇后区去年完成百分之一百零八。","Huánghòu Qū qùnián wánchéng bǎifēnzhī yībǎi líng bā.","Queens completed 108% last year."],
+    ["布鲁克林去年完成百分之七十一。","Bùlǔkèlín qùnián wánchéng bǎifēnzhī qīshíyī.","Brooklyn completed 71% last year."],
+    ["粮食储备只有一千二百吨。","Liángshi chǔbèi zhǐyǒu yīqiān èrbǎi dūn.","Grain reserve is only 1,200 tons."]],
+ o:[{z:"批准皇后区",p:"Pīzhǔn Huánghòu Qū",e:"Approve Queens",m:{prod:6,res:-8,comp:1,guid:0},
+     f:["皇后区产量上升。布鲁克林住房进度下降。","Queens output rises. Brooklyn housing falls behind."]},
+    {z:"批准布鲁克林",p:"Pīzhǔn Bùlǔkèlín",e:"Approve Brooklyn",m:{prod:-2,res:-6,comp:4,guid:1},
+     f:["布鲁克林住房有进展。粮食储备紧张。","Brooklyn housing progresses. Grain reserve tightens."]},
+    {z:"上报上级",p:"Shàngbào shàngjí",e:"Escalate to superiors",m:{prod:0,res:0,comp:-2,guid:3},
+     f:["上级注意到你的谨慎。两个区都不满意。","Superiors note your caution. Both districts are unhappy."]}]},
+
+{t:["钢铁分配", "Gāngtiě fēnpèi","Steel Allocation"],
+ l:[["北岸工厂申请八百吨钢铁。","Běi'àn gōngchǎng shēnqǐng bābǎi dūn gāngtiě.","North Shore Factory requests 800 tons of steel."],
+    ["长岛电站需要六百吨钢铁维修。","Chángdǎo diànzhàn xūyào liùbǎi dūn gāngtiě wéixiū.","Long Island Power Station needs 600 tons of steel for repairs."],
+    ["钢铁储备只有一千五百吨。","Gāngtiě chǔbèi zhǐyǒu yīqiān wǔbǎi dūn.","Steel reserve is only 1,500 tons."],
+    ["北岸工厂去年产量很高。","Běi'àn gōngchǎng qùnián chǎnliàng hěn gāo.","North Shore Factory's output was high last year."]],
+ o:[{z:"批准北岸工厂",p:"Pīzhǔn Běi'àn gōngchǎng",e:"Approve North Shore Factory",m:{prod:7,res:-10,comp:0,guid:0},
+     f:["工厂产量上升。电站维修推迟。","Factory output rises. Power station repairs delayed."]},
+    {z:"批准长岛电站",p:"Pīzhǔn Chángdǎo diànzhàn",e:"Approve Long Island Power Station",m:{prod:-1,res:-8,comp:5,guid:1},
+     f:["电力稳定。工厂产量下降。","Power is stable. Factory output falls."]},
+    {z:"平均分配",p:"Píngjūn fēnpèi",e:"Split evenly",m:{prod:2,res:-12,comp:2,guid:-1},
+     f:["两边都不够。储备下降很多。","Neither gets enough. Reserve drops a lot."]}]},
+
+{t:["电力申请","Diànlì shēnqǐng","Electricity Request"],
+ l:[["曼哈顿申请更多电力。","Mànhādùn shēnqǐng gèng duō diànlì.","Manhattan requests more electricity."],
+    ["布朗克斯医院需要电力。","Bùlǎngkèsī yīyuàn xūyào diànlì.","Bronx Hospital needs electricity."],
+    ["这个季度电力不足。","Zhège jìdù diànlì bùzú.","Electricity is insufficient this quarter."],
+    ["曼哈顿居民很多。","Mànhādùn jūmín hěn duō.","Manhattan has many residents."]],
+ o:[{z:"批准曼哈顿",p:"Pīzhǔn Mànhādùn",e:"Approve Manhattan",m:{prod:2,res:-6,comp:5,guid:0},
+     f:["曼哈顿居民满意。医院电力不足。","Manhattan residents are satisfied. The hospital lacks power."]},
+    {z:"批准医院",p:"Pīzhǔn yīyuàn",e:"Approve hospital",m:{prod:0,res:-5,comp:3,guid:2},
+     f:["医院稳定。曼哈顿不高兴。","The hospital is stable. Manhattan is unhappy."]},
+    {z:"拒绝两个申请",p:"Jùjué liǎng gè shēnqǐng",e:"Reject both",m:{prod:-2,res:4,comp:-5,guid:-1},
+     f:["储备上升。居民抱怨。","Reserve rises. Residents complain."]}]},
+
+{t:["铜储备请求","Tóng chǔbèi qǐngqiú","Copper Reserve Request"],
+ l:[["变电站需要三百吨铜。","Biàndiànzhàn xūyào sānbǎi dūn tóng.","The substation needs 300 tons of copper."],
+    ["工厂需要二百吨铜。","Gōngchǎng xūyào èrbǎi dūn tóng.","The factory needs 200 tons of copper."],
+    ["铜储备只有三百四十吨。","Tóng chǔbèi zhǐyǒu sānbǎi sìshí dūn.","Copper reserve is only 340 tons."],
+    ["变电站坏了，二十万人没有电。","Biàndiànzhàn huài le, èrshí wàn rén méiyǒu diàn.","The substation is broken; 200,000 people have no power."]],
+ o:[{z:"批准变电站",p:"Pīzhǔn biàndiànzhàn",e:"Approve substation",m:{prod:-1,res:-8,comp:6,guid:1},
+     f:["居民有电。工厂产量下降。","Residents have power. Factory output falls."]},
+    {z:"批准工厂",p:"Pīzhǔn gōngchǎng",e:"Approve factory",m:{prod:5,res:-6,comp:-4,guid:0},
+     f:["工厂产量上升。二十万人没有电。","Factory output rises. 200,000 have no power."]},
+    {z:"上报",p:"Shàngbào",e:"Escalate",m:{prod:0,res:0,comp:-3,guid:2},
+     f:["上级接手。居民等待。","Superiors take over. Residents wait."]}]},
+
+{t:["东河工厂季度计划","Dōnghé gōngchǎng jìdù jìhuà","East River Factory Quarterly Plan"],
+ l:[["东河工厂提出季度计划。","Dōnghé gōngchǎng tíchū jìdù jìhuà.","East River Factory submits a quarterly plan."],
+    ["计划产量一万二千件。","Jìhuà chǎnliàng yīwàn èrqiān jiàn.","Planned output: 12,000 units."],
+    ["去年完成百分之八十二。","Qùnián wánchéng bǎifēnzhī bāshí'èr.","Last year it completed 82%."],
+    ["主任说：如果给足电力，可以完成。","Zhǔrèn shuō: rúguǒ gěi zú diànlì, kěyǐ wánchéng.","The director says: if given enough power, it can be done."]],
+ o:[{z:"批准原计划",p:"Pīzhǔn yuán jìhuà",e:"Approve as submitted",m:{prod:8,res:-6,comp:0,guid:-2},
+     f:["你签了字。如果失败，是你的责任。","You signed it. If it fails, it is on you."]},
+    {z:"降低目标",p:"Jiàngdī mùbiāo",e:"Reduce the target",m:{prod:2,res:-3,comp:1,guid:1},
+     f:["目标容易完成。上级说你不够进取。","The target is easy. Superiors say you lack ambition."]},
+    {z:"拒绝，要求重写",p:"Jùjué, yāoqiú chóngxiě",e:"Reject and demand revision",m:{prod:-3,res:2,comp:-2,guid:0},
+     f:["主任不高兴。时间浪费了。","The director is unhappy. Time is wasted."]}]},
+
+{t:["哈莱姆检查报告","Hālèimǔ jiǎnchá bàogào","Harlem Inspection Report"],
+ l:[["哈莱姆配送中心检查报告。","Hālèimǔ pèisòng zhōngxīn jiǎnchá bàogào.","Inspection report: Harlem Distribution Center."],
+    ["库存少了百分之十五。","Kùcún shǎo le bǎifēnzhī shíwǔ.","Inventory is short by 15%."],
+    ["主任的儿子得到优先住房。","Zhǔrèn de érzi dédào yōuxiān zhùfáng.","The director's son received priority housing."],
+    ["三个职员申请调到外地。","Sān gè zhíyuán shēnqǐng diào dào wàidì.","Three clerks request transfer to the provinces."]],
+ o:[{z:"处罚主任",p:"Chǔfá zhǔrèn",e:"Punish the director",m:{prod:-2,res:2,comp:2,guid:4},
+     f:["上级满意。中心效率下降。","Superiors are pleased. The center's efficiency drops."]},
+    {z:"掩盖问题",p:"Yǎngài wèntí",e:"Cover it up",m:{prod:1,res:-2,comp:-1,guid:-3},
+     f:["主任欠你一个人情。风险还在。","The director owes you a favor. The risk remains."]},
+    {z:"调动职员，警告主任",p:"Diàodòng zhíyuán, jǐnggào zhǔrèn",e:"Transfer clerks, warn director",m:{prod:0,res:0,comp:3,guid:1},
+     f:["职员离开。主任被警告。","The clerks leave. The director is warned."]}]},
+
+{t:["长岛变压器故障","Chángdǎo biànyāqì gùzhàng","Long Island Transformer Failure"],
+ l:[["长岛变压器坏了。","Chángdǎo biànyāqì huài le.","A transformer on Long Island is broken."],
+    ["需要三百吨铜和四十个技术员。","Xūyào sānbǎi dūn tóng hé sìshí gè jìshùyuán.","It needs 300 tons of copper and 40 technicians."],
+    ["四十八小时内，二十万居民会没有电。","Sìshíbā xiǎoshí nèi, èrshí wàn jūmín huì méiyǒu diàn.","Within 48 hours, 200,000 residents will have no power."],
+    ["技术员只有五十五个，十二个在皇后区。","Jìshùyuán zhǐyǒu wǔshíwǔ gè, shí'èr gè zài Huánghòu Qū.","There are only 55 technicians; 12 are in Queens."]],
+ o:[{z:"全部批准",p:"Quánbù pīzhǔn",e:"Approve everything",m:{prod:-4,res:-10,comp:7,guid:0},
+     f:["电力恢复。储备下降很多。","Power is restored. Reserve drops sharply."]},
+    {z:"批准一半",p:"Pīzhǔn yībàn",e:"Approve half",m:{prod:-1,res:-5,comp:2,guid:1},
+     f:["部分恢复。居民等待。","Partial restoration. Residents wait."]},
+    {z:"拒绝，先上报",p:"Jùjué, xiān shàngbào",e:"Refuse, escalate first",m:{prod:0,res:0,comp:-6,guid:3},
+     f:["上级接手。居民愤怒。","Superiors take over. Residents are angry."]}]},
+
+{t:["技术员分配","Jìshùyuán fēnpèi","Technician Allocation"],
+ l:[["皇后区项目需要二十个技术员。","Huánghòu Qū xiàngmù xūyào èrshí gè jìshùyuán.","The Queens project needs 20 technicians."],
+    ["长岛维修需要四十个技术员。","Chángdǎo wéixiū xūyào sìshí gè jìshùyuán.","Long Island repairs need 40 technicians."],
+    ["我们只有五十五个技术员。","Wǒmen zhǐyǒu wǔshíwǔ gè jìshùyuán.","We only have 55 technicians."],
+    ["工人说：我们需要休息。","Gōngrén shuō: wǒmen xūyào xiūxi.","The workers say: we need rest."]],
+ o:[{z:"批准皇后区",p:"Pīzhǔn Huánghòu Qū",e:"Approve Queens",m:{prod:5,res:-4,comp:0,guid:0},
+     f:["项目继续。长岛等待。","The project continues. Long Island waits."]},
+    {z:"批准长岛",p:"Pīzhǔn Chángdǎo",e:"Approve Long Island",m:{prod:1,res:-3,comp:4,guid:2},
+     f:["电力稳定。皇后区项目推迟。","Power stabilizes. The Queens project is delayed."]},
+    {z:"要求工人加班",p:"Yāoqiú gōngrén jiābān",e:"Require overtime",m:{prod:4,res:-2,comp:-5,guid:0},
+     f:["产量上升。工人不满。","Output rises. Workers are unhappy."]}]},
+
+{t:["冬季煤储备","Dōngjì méi chǔbèi","Winter Coal Reserve"],
+ l:[["冬天快到了。","Dōngtiān kuài dào le.","Winter is coming."],
+    ["居民需要煤取暖。","Jūmín xūyào méi qǔnuǎn.","Residents need coal for heating."],
+    ["电厂需要煤发电。","Diànchǎng xūyào méi fādiàn.","The power plant needs coal for electricity."],
+    ["煤储备只有两千吨。","Méi chǔbèi zhǐyǒu liǎngqiān dūn.","Coal reserve is only 2,000 tons."]],
+ o:[{z:"优先居民",p:"Yōuxiān jūmín",e:"Prioritize residents",m:{prod:-3,res:-6,comp:6,guid:0},
+     f:["居民温暖。电力下降。","Residents are warm. Power falls."]},
+    {z:"优先电厂",p:"Yōuxiān diànchǎng",e:"Prioritize power plant",m:{prod:5,res:-6,comp:-4,guid:0},
+     f:["电力上升。居民寒冷。","Power rises. Residents are cold."]},
+    {z:"平均分配",p:"Píngjūn fēnpèi",e:"Split evenly",m:{prod:1,res:-8,comp:1,guid:0},
+     f:["两边都不够。","Neither side gets enough."]}]},
+
+{t:["医院与学校","Yīyuàn yǔ xuéxiào","Hospital and School"],
+ l:[["医院申请医疗用品。","Yīyuàn shēnqǐng yīliáo yòngpǐn.","The hospital requests medical supplies."],
+    ["学校需要煤取暖。","Xuéxiào xūyào méi qǔnuǎn.","The school needs coal for heating."],
+    ["储备只够一个地方。","Chǔbèi zhǐ gòu yīgè dìfang.","The reserve is enough for only one place."],
+    ["医院有五百个病人。","Yīyuàn yǒu wǔbǎi gè bìngrén.","The hospital has 500 patients."]],
+ o:[{z:"批准医院",p:"Pīzhǔn yīyuàn",e:"Approve hospital",m:{prod:0,res:-6,comp:5,guid:2},
+     f:["病人得到照顾。学校寒冷。","Patients are cared for. The school is cold."]},
+    {z:"批准学校",p:"Pīzhǔn xuéxiào",e:"Approve school",m:{prod:0,res:-5,comp:4,guid:0},
+     f:["学生温暖。医院困难。","Students are warm. The hospital struggles."]},
+    {z:"拒绝两个",p:"Jùjué liǎng gè",e:"Reject both",m:{prod:0,res:3,comp:-6,guid:-1},
+     f:["储备上升。两边都抱怨。","Reserve rises. Both sides complain."]}]},
+
+{t:["外交部请求","Wàijiāobù qǐngqiú","External Affairs Request"],
+ l:[["外交部要求二百个干部。","Wàijiāobù yāoqiú èrbǎi gè gànbù.","The Ministry of External Affairs requests 200 cadres."],
+    ["他们给五千吨粮食。","Tāmen gěi wǔqiān dūn liángshi.","They offer 5,000 tons of grain."],
+    ["三十天内必须决定。","Sānshí tiān nèi bìxū juédìng.","A decision is required within 30 days."],
+    ["部长还没有批准。","Bùzhǎng hái méiyǒu pīzhǔn.","The Minister has not yet approved."]],
+ o:[{z:"同意",p:"Tóngyì",e:"Agree",m:{prod:-3,res:8,comp:-2,guid:2},
+     f:["粮食增加。干部离开。","Grain increases. Cadres leave."]},
+    {z:"拒绝",p:"Jùjué",e:"Refuse",m:{prod:0,res:-1,comp:2,guid:-1},
+     f:["干部留下。外交部不满。","Cadres stay. External Affairs is unhappy."]},
+    {z:"上报部长",p:"Shàngbào bùzhǎng",e:"Escalate to the Minister",m:{prod:0,res:0,comp:0,guid:3},
+     f:["部长接手。你安全了。","The Minister takes over. You are safe."]}]},
+
+{t:["干部区住房","Gànbù qū zhùfáng","Cadre Quarter Housing"],
+ l:[["干部区申请新房。","Gànbù qū shēnqǐng xīn fáng.","The Cadre Quarter requests new housing."],
+    ["工人区也需要新房。","Gōngrén qū yě xūyào xīn fáng.","The Workers' District also needs new housing."],
+    ["水泥只够一个区。","Shuǐní zhǐ gòu yīgè qū.","There is only enough cement for one district."],
+    ["工人区住房短缺很严重。","Gōngrén qū zhùfáng duǎnquē hěn yánzhòng.","The housing shortage in the Workers' District is severe."]],
+ o:[{z:"批准干部区",p:"Pīzhǔn gànbù qū",e:"Approve Cadre Quarter",m:{prod:0,res:-6,comp:-2,guid:5},
+     f:["干部满意。工人抱怨。","Cadres are pleased. Workers complain."]},
+    {z:"批准工人区",p:"Pīzhǔn gōngrén qū",e:"Approve Workers' District",m:{prod:0,res:-6,comp:5,guid:-3},
+     f:["工人满意。干部不满。","Workers are pleased. Cadres are unhappy."]},
+    {z:"平均分配",p:"Píngjūn fēnpèi",e:"Split evenly",m:{prod:0,res:-8,comp:1,guid:1},
+     f:["两边都不够。","Neither side gets enough."]}]},
+
+{t:["粮食储备过低","Liángshi chǔbèi guò dī","Grain Reserve Too Low"],
+ l:[["粮食储备低于一千吨。","Liángshi chǔbèi dīyú yīqiān dūn.","Grain reserve is below 1,000 tons."],
+    ["可以进口粮食，但是很贵。","Kěyǐ jìnkǒu liángshi, dànshì hěn guì.","Grain can be imported, but it is expensive."],
+    ["也可以减少配给。","Yě kěyǐ jiǎnshǎo pèijǐ.","Rations could also be reduced."],
+    ["居民会不满意。","Jūmín huì bù mǎnyì.","Residents will be dissatisfied."]],
+ o:[{z:"进口粮食",p:"Jìnkǒu liángshi",e:"Import grain",m:{prod:0,res:10,comp:2,guid:-2},
+     f:["储备恢复。上级不喜欢花钱。","Reserve recovers. Superiors dislike the spending."]},
+    {z:"减少配给",p:"Jiǎnshǎo pèijǐ",e:"Reduce rations",m:{prod:0,res:6,comp:-6,guid:0},
+     f:["储备上升。居民不满。","Reserve rises. Residents are unhappy."]},
+    {z:"什么都不做",p:"Shénme dōu bù zuò",e:"Do nothing",m:{prod:0,res:-4,comp:-3,guid:-1},
+     f:["问题还在。","The problem remains."]}]},
+
+{t:["北岸工厂报告","Běi'àn gōngchǎng bàogào","North Shore Factory Report"],
+ l:[["北岸工厂主任写了一份报告。","Běi'àn gōngchǎng zhǔrèn xiě le yī fèn bàogào.","The North Shore Factory director wrote a report."],
+    ["他说计划太大，做不到。","Tā shuō jìhuà tài dà, zuò bù dào.","He says the plan is too big to achieve."],
+    ["他要求降低目标。","Tā yāoqiú jiàngdī mùbiāo.","He requests a lower target."],
+    ["但是上级不喜欢这个想法。","Dànshì shàngjí bù xǐhuān zhège xiǎngfǎ.","But superiors do not like this idea."]],
+ o:[{z:"同意降低目标",p:"Tóngyì jiàngdī mùbiāo",e:"Agree to lower target",m:{prod:1,res:-2,comp:1,guid:-1},
+     f:["目标下降。上级不满。","The target drops. Superiors are unhappy."]},
+    {z:"不同意",p:"Bù tóngyì",e:"Disagree",m:{prod:4,res:-4,comp:-2,guid:1},
+     f:["目标不变。主任压力大。","The target stays. The director is under pressure."]},
+    {z:"上报",p:"Shàngbào",e:"Escalate",m:{prod:0,res:0,comp:0,guid:2},
+     f:["上级决定。你不出错。","Superiors decide. You make no mistake."]}]},
+
+{t:["曼哈顿的灯","Mànhādùn de dēng","The Lights of Manhattan"],
+ l:[["曼哈顿的灯很暗。","Mànhādùn de dēng hěn àn.","The lights in Manhattan are dim."],
+    ["居民不高兴。","Jūmín bù gāoxìng.","Residents are unhappy."],
+    ["如果给曼哈顿更多电，工厂就要少电。","Rúguǒ gěi Mànhādùn gèng duō diàn, gōngchǎng jiù yào shǎo diàn.","If Manhattan gets more power, the factories get less."],
+    ["工厂产量会下降。","Gōngchǎng chǎnliàng huì xiàjiàng.","Factory output will fall."]],
+ o:[{z:"给曼哈顿更多电",p:"Gěi Mànhādùn gèng duō diàn",e:"Give Manhattan more power",m:{prod:-4,res:-2,comp:6,guid:0},
+     f:["城市亮了。工厂产量下降。","The city brightens. Factory output falls."]},
+    {z:"保持现状",p:"Bǎochí xiànzhuàng",e:"Keep as is",m:{prod:1,res:0,comp:-4,guid:0},
+     f:["产量稳定。居民抱怨。","Output is stable. Residents complain."]},
+    {z:"上报",p:"Shàngbào",e:"Escalate",m:{prod:0,res:0,comp:-1,guid:2},
+     f:["上级决定。","Superiors decide."]}]},
+
+{t:["桥与船厂","Qiáo yǔ chuánchǎng","Bridge and Shipyard"],
+ l:[["桥需要维修，要五百吨钢铁。","Qiáo xūyào wéixiū, yào wǔbǎi dūn gāngtiě.","The bridge needs repair: 500 tons of steel."],
+    ["船厂需要四百吨钢铁。","Chuánchǎng xūyào sìbǎi dūn gāngtiě.","The shipyard needs 400 tons of steel."],
+    ["钢铁储备只有七百吨。","Gāngtiě chǔbèi zhǐyǒu qībǎi dūn.","Steel reserve is only 700 tons."],
+    ["桥坏了，交通会停。","Qiáo huài le, jiāotōng huì tíng.","If the bridge breaks, traffic stops."]],
+ o:[{z:"批准桥",p:"Pīzhǔn qiáo",e:"Approve bridge",m:{prod:-2,res:-8,comp:4,guid:0},
+     f:["交通恢复。船厂等待。","Traffic resumes. The shipyard waits."]},
+    {z:"批准船厂",p:"Pīzhǔn chuánchǎng",e:"Approve shipyard",m:{prod:5,res:-7,comp:-2,guid:0},
+     f:["产量上升。桥还是坏的。","Output rises. The bridge stays broken."]},
+    {z:"平均分配",p:"Píngjūn fēnpèi",e:"Split",m:{prod:1,res:-9,comp:1,guid:0},
+     f:["两边都不够。","Neither gets enough."]}]},
+
+{t:["水泵站故障","Shuǐbèngzhàn gùzhàng","Water Pump Station Failure"],
+ l:[["水泵站坏了。","Shuǐbèngzhàn huài le.","The water pump station is broken."],
+    ["农场需要水灌溉。","Nóngchǎng xūyào shuǐ guàngài.","Farms need water for irrigation."],
+    ["居民需要水。","Jūmín xūyào shuǐ.","Residents need water."],
+    ["修水泵站要十天。","Xiū shuǐbèngzhàn yào shí tiān.","Repairing the pump station takes 10 days."]],
+ o:[{z:"先修水泵站",p:"Xiān xiū shuǐbèngzhàn",e:"Repair pump station first",m:{prod:-3,res:-4,comp:5,guid:0},
+     f:["居民有水。农场等待。","Residents have water. Farms wait."]},
+    {z:"先给农场水",p:"Xiān gěi nóngchǎng shuǐ",e:"Give farms water first",m:{prod:5,res:-3,comp:-3,guid:0},
+     f:["粮食上升。居民缺水。","Grain rises. Residents lack water."]},
+    {z:"上报",p:"Shàngbào",e:"Escalate",m:{prod:-1,res:0,comp:-2,guid:2},
+     f:["上级接手。问题还在。","Superiors take over. The problem remains."]}]},
+
+{t:["东河工厂产量下降","Dōnghé gōngchǎng chǎnliàng xiàjiàng","East River Output Falling"],
+ l:[["东河工厂产量下降。","Dōnghé gōngchǎng chǎnliàng xiàjiàng.","East River Factory output is falling."],
+    ["主任说工人太累。","Zhǔrèn shuō gōngrén tài lèi.","The director says the workers are too tired."],
+    ["工人说主任不好。","Gōngrén shuō zhǔrèn bù hǎo.","The workers say the director is bad."],
+    ["产量下降了百分之十。","Chǎnliàng xiàjiàng le bǎifēnzhī shí.","Output fell by 10%."]],
+ o:[{z:"调查主任",p:"Diàochá zhǔrèn",e:"Investigate director",m:{prod:-2,res:0,comp:3,guid:3},
+     f:["调查开始。产量继续下降。","The investigation begins. Output keeps falling."]},
+    {z:"换掉主任",p:"Huàn diào zhǔrèn",e:"Replace director",m:{prod:-3,res:0,comp:1,guid:1},
+     f:["新主任上任。需要时间。","A new director takes over. It takes time."]},
+    {z:"要求工人加班",p:"Yāoqiú gōngrén jiābān",e:"Require overtime",m:{prod:3,res:-2,comp:-5,guid:0},
+     f:["产量回升。工人愤怒。","Output recovers. Workers are angry."]}]},
+
+{t:["配给减少","Pèijǐ jiǎnshǎo","Ration Cuts"],
+ l:[["配给减少了很多。","Pèijǐ jiǎnshǎo le hěn duō.","Rations have been cut a lot."],
+    ["居民很不满意。","Jūmín hěn bù mǎnyì.","Residents are very dissatisfied."],
+    ["可以恢复配给，但是储备会下降。","Kěyǐ huīfù pèijǐ, dànshì chǔbèi huì xiàjiàng.","Rations can be restored, but the reserve will fall."],
+    ["也可以保持减少。","Yě kěyǐ bǎochí jiǎnshǎo.","Or the cuts can be kept."]],
+ o:[{z:"恢复配给",p:"Huīfù pèijǐ",e:"Restore rations",m:{prod:0,res:-8,comp:6,guid:0},
+     f:["居民满意。储备下降。","Residents are pleased. Reserve falls."]},
+    {z:"保持减少",p:"Bǎochí jiǎnshǎo",e:"Keep cuts",m:{prod:0,res:2,comp:-5,guid:1},
+     f:["储备上升。居民不满。","Reserve rises. Residents are unhappy."]},
+    {z:"上报",p:"Shàngbào",e:"Escalate",m:{prod:0,res:0,comp:-1,guid:2},
+     f:["上级决定。","Superiors decide."]}]},
+
+{t:["港口与渔场","Gǎngkǒu yǔ yúchǎng","Port and Fishing Fleet"],
+ l:[["港口需要维修。","Gǎngkǒu xūyào wéixiū.","The port needs repairs."],
+    ["渔场需要新船。","Yúchǎng xūyào xīn chuán.","The fishing fleet needs new boats."],
+    ["钱只够一个项目。","Qián zhǐ gòu yīgè xiàngmù.","There is only enough money for one project."],
+    ["港口很重要。","Gǎngkǒu hěn zhòngyào.","The port is very important."]],
+ o:[{z:"批准港口",p:"Pīzhǔn gǎngkǒu",e:"Approve port",m:{prod:4,res:-6,comp:1,guid:0},
+     f:["港口恢复。渔场等待。","The port recovers. The fleet waits."]},
+    {z:"批准渔场",p:"Pīzhǔn yúchǎng",e:"Approve fishing fleet",m:{prod:2,res:-5,comp:3,guid:0},
+     f:["渔船出海。港口还是旧的。","Boats go out. The port stays old."]},
+    {z:"拒绝两个",p:"Jùjué liǎng gè",e:"Reject both",m:{prod:-2,res:3,comp:-3,guid:0},
+     f:["钱留下了。两边都不满。","Money is saved. Both sides are unhappy."]}]},
+
+{t:["渡轮燃料","Dùlún ránliào","Ferry Fuel"],
+ l:[["渡轮需要燃料。","Dùlún xūyào ránliào.","The ferries need fuel."],
+    ["卡车也需要燃料。","Kǎchē yě xūyào ránliào.","The trucks also need fuel."],
+    ["燃料储备不多。","Ránliào chǔbèi bù duō.","Fuel reserve is low."],
+    ["没有渡轮，岛上的人不能上班。","Méiyǒu dùlún, dǎo shàng de rén bùnéng shàngbān.","Without ferries, people on the island cannot get to work."]],
+ o:[{z:"批准渡轮",p:"Pīzhǔn dùlún",e:"Approve ferries",m:{prod:-2,res:-5,comp:4,guid:0},
+     f:["渡轮运行。卡车等待。","Ferries run. Trucks wait."]},
+    {z:"批准卡车",p:"Pīzhǔn kǎchē",e:"Approve trucks",m:{prod:4,res:-5,comp:-1,guid:0},
+     f:["卡车运货。渡轮停运。","Trucks haul goods. Ferries stop."]},
+    {z:"平均分配",p:"Píngjūn fēnpèi",e:"Split",m:{prod:1,res:-6,comp:1,guid:0},
+     f:["两边都不够。","Neither gets enough."]}]},
+
+{t:["种子与粮食","Zhǒngzi yǔ liángshi","Seeds and Grain"],
+ l:[["农场需要种子。","Nóngchǎng xūyào zhǒngzi.","Farms need seeds."],
+    ["居民需要粮食。","Jūmín xūyào liángshi.","Residents need grain."],
+    ["粮食储备只够一个用途。","Liángshi chǔbèi zhǐ gòu yīgè yòngtú.","The grain reserve is enough for only one use."],
+    ["明年需要种子。","Míngnián xūyào zhǒngzi.","Seeds are needed for next year."]],
+ o:[{z:"留作种子",p:"Liú zuò zhǒngzi",e:"Save as seed",m:{prod:3,res:-4,comp:-3,guid:1},
+     f:["明年有种子。今年居民不满。","Next year has seeds. This year residents are unhappy."]},
+    {z:"发给居民",p:"Fā gěi jūmín",e:"Give to residents",m:{prod:-1,res:-5,comp:5,guid:0},
+     f:["居民吃饱。明年没有种子。","Residents eat. No seeds for next year."]},
+    {z:"上报",p:"Shàngbào",e:"Escalate",m:{prod:0,res:0,comp:-1,guid:2},
+     f:["上级决定。","Superiors decide."]}]},
+
+{t:["铜库失窃","Tóng kù shīqiè","Copper Warehouse Theft"],
+ l:[["铜库少了五十吨铜。","Tóng kù shǎo le wǔshí dūn tóng.","The copper warehouse is short 50 tons."],
+    ["工人可能偷了铜。","Gōngrén kěnéng tōu le tóng.","Workers may have stolen the copper."],
+    ["调查会花时间。","Diàochá huì huā shíjiān.","An investigation will take time."],
+    ["主任要求不调查。","Zhǔrèn yāoqiú bù diàochá.","The director asks for no investigation."]],
+ o:[{z:"调查",p:"Diàochá",e:"Investigate",m:{prod:-2,res:-2,comp:2,guid:3},
+     f:["调查开始。产量下降。","The investigation begins. Output falls."]},
+    {z:"不调查",p:"Bù diàochá",e:"Do not investigate",m:{prod:1,res:1,comp:-1,guid:-2},
+     f:["主任放心。上级怀疑。","The director relaxes. Superiors are suspicious."]},
+    {z:"上报",p:"Shàngbào",e:"Escalate",m:{prod:0,res:0,comp:0,guid:2},
+     f:["上级接手。","Superiors take over."]}]},
+
+{t:["医院发电机","Yīyuàn fādòngjī","Hospital Generator"],
+ l:[["医院发电机坏了。","Yīyuàn fādòngjī huài le.","The hospital generator is broken."],
+    ["需要燃料和零件。","Xūyào ránliào hé língjiàn.","It needs fuel and parts."],
+    ["工厂可以给零件，但是要停电。","Gōngchǎng kěyǐ gěi língjiàn, dànshì yào tíngdiàn.","The factory can supply parts, but will lose power."],
+    ["医院有三百个病人。","Yīyuàn yǒu sānbǎi gè bìngrén.","The hospital has 300 patients."]],
+ o:[{z:"给医院零件",p:"Gěi yīyuàn língjiàn",e:"Give hospital parts",m:{prod:-4,res:-3,comp:6,guid:1},
+     f:["医院恢复。工厂停电。","The hospital recovers. The factory loses power."]},
+    {z:"不给",p:"Bù gěi",e:"Do not give",m:{prod:2,res:0,comp:-6,guid:0},
+     f:["工厂正常。病人危险。","The factory runs. Patients are in danger."]},
+    {z:"上报",p:"Shàngbào",e:"Escalate",m:{prod:0,res:0,comp:-2,guid:2},
+     f:["上级决定。","Superiors decide."]}]},
+
+{t:["学校取暖","Xuéxiào qǔnuǎn","School Heating"],
+ l:[["学校没有煤取暖。","Xuéxiào méiyǒu méi qǔnuǎn.","The school has no coal for heating."],
+    ["工厂需要煤。","Gōngchǎng xūyào méi.","The factory needs coal."],
+    ["煤只够一个地方。","Méi zhǐ gòu yīgè dìfang.","There is only enough coal for one place."],
+    ["学生很多。","Xuésheng hěn duō.","There are many students."]],
+ o:[{z:"给学校",p:"Gěi xuéxiào",e:"Give to school",m:{prod:-3,res:-4,comp:5,guid:0},
+     f:["学生温暖。产量下降。","Students are warm. Output falls."]},
+    {z:"给工厂",p:"Gěi gōngchǎng",e:"Give to factory",m:{prod:4,res:-4,comp:-4,guid:0},
+     f:["产量上升。学生寒冷。","Output rises. Students are cold."]},
+    {z:"上报",p:"Shàngbào",e:"Escalate",m:{prod:0,res:0,comp:-1,guid:2},
+     f:["上级决定。","Superiors decide."]}]},
+
+{t:["地铁与工厂","Dìtiě yǔ gōngchǎng","Subway and Factory"],
+ l:[["地铁需要电力。","Dìtiě xūyào diànlì.","The subway needs electricity."],
+    ["工厂也需要电力。","Gōngchǎng yě xūyào diànlì.","The factory also needs electricity."],
+    ["电力不足。","Diànlì bùzú.","Electricity is insufficient."],
+    ["工人坐地铁上班。","Gōngrén zuò dìtiě shàngbān.","Workers take the subway to work."]],
+ o:[{z:"给地铁",p:"Gěi dìtiě",e:"Give to subway",m:{prod:-2,res:-3,comp:4,guid:0},
+     f:["工人上班。工厂缺电。","Workers get to work. The factory lacks power."]},
+    {z:"给工厂",p:"Gěi gōngchǎng",e:"Give to factory",m:{prod:5,res:-3,comp:-2,guid:0},
+     f:["产量上升。地铁停运。","Output rises. The subway stops."]},
+    {z:"平均分配",p:"Píngjūn fēnpèi",e:"Split",m:{prod:1,res:-5,comp:1,guid:0},
+     f:["两边都不够。","Neither gets enough."]}]},
+
+{t:["肥料与水泥","Féiliào yǔ shuǐní","Fertilizer and Cement"],
+ l:[["皇后区申请肥料。","Huánghòu Qū shēnqǐng féiliào.","Queens requests fertilizer."],
+    ["住房项目需要水泥。","Zhùfáng xiàngmù xūyào shuǐní.","The housing project needs cement."],
+    ["预算只够一个。","Yùsuàn zhǐ gòu yīgè.","The budget is enough for one."],
+    ["粮食很重要。","Liángshi hěn zhòngyào.","Grain is very important."]],
+ o:[{z:"批准肥料",p:"Pīzhǔn féiliào",e:"Approve fertilizer",m:{prod:5,res:-4,comp:1,guid:0},
+     f:["粮食上升。住房延迟。","Grain rises. Housing is delayed."]},
+    {z:"批准水泥",p:"Pīzhǔn shuǐní",e:"Approve cement",m:{prod:0,res:-4,comp:4,guid:0},
+     f:["住房进展。粮食不变。","Housing progresses. Grain is unchanged."]},
+    {z:"上报",p:"Shàngbào",e:"Escalate",m:{prod:0,res:0,comp:0,guid:2},
+     f:["上级决定。","Superiors decide."]}]},
+
+{t:["干部区不满","Gànbù qū bùmǎn","Cadre Quarter Dissatisfaction"],
+ l:[["干部区的人不满意。","Gànbù qū de rén bù mǎnyì.","People in the Cadre Quarter are dissatisfied."],
+    ["他们说住房太小。","Tāmen shuō zhùfáng tài xiǎo.","They say housing is too small."],
+    ["他们要求新的住房。","Tāmen yāoqiú xīn de zhùfáng.","They demand new housing."],
+    ["但是工人区也需要住房。","Dànshì gōngrén qū yě xūyào zhùfáng.","But the Workers' District also needs housing."]],
+ o:[{z:"批准干部区",p:"Pīzhǔn gànbù qū",e:"Approve Cadre Quarter",m:{prod:0,res:-5,comp:-1,guid:4},
+     f:["干部满意。工人不满。","Cadres are pleased. Workers are unhappy."]},
+    {z:"批准工人区",p:"Pīzhǔn gōngrén qū",e:"Approve Workers' District",m:{prod:0,res:-5,comp:4,guid:-2},
+     f:["工人满意。干部不满。","Workers are pleased. Cadres are unhappy."]},
+    {z:"上报",p:"Shàngbào",e:"Escalate",m:{prod:0,res:0,comp:0,guid:2},
+     f:["上级决定。","Superiors decide."]}]},
+
+{t:["严冬紧急请求","Yándōng jǐnjí qǐngqiú","Severe Winter Emergency"],
+ l:[["冬天很冷。","Dōngtiān hěn lěng.","Winter is very cold."],
+    ["电厂需要煤。","Diànchǎng xūyào méi.","The power plant needs coal."],
+    ["居民也需要煤。","Jūmín yě xūyào méi.","Residents also need coal."],
+    ["煤储备只有一千吨。","Méi chǔbèi zhǐyǒu yīqiān dūn.","Coal reserve is only 1,000 tons."]],
+ o:[{z:"给电厂",p:"Gěi diànchǎng",e:"Give to power plant",m:{prod:5,res:-6,comp:-3,guid:0},
+     f:["电力上升。居民寒冷。","Power rises. Residents are cold."]},
+    {z:"给居民",p:"Gěi jūmín",e:"Give to residents",m:{prod:-2,res:-6,comp:6,guid:0},
+     f:["居民温暖。电力下降。","Residents are warm. Power falls."]},
+    {z:"平均分配",p:"Píngjūn fēnpèi",e:"Split",m:{prod:1,res:-8,comp:1,guid:0},
+     f:["两边都不够。","Neither gets enough."]}]},
+
+{t:["年度报告","Niándù bàogào","Annual Report"],
+ l:[["年度报告需要数字。","Niándù bàogào xūyào shùzì.","The annual report needs numbers."],
+    ["部长要求产量上升。","Bùzhǎng yāoqiú chǎnliàng shàngshēng.","The Minister demands rising output."],
+    ["上级要求忠诚。","Shàngjí yāoqiú zhōngchéng.","Superiors demand loyalty."],
+    ["居民要求粮食。","Jūmín yāoqiú liángshi.","Residents demand grain."],
+    ["储备不够满足所有人。","Chǔbèi bù gòu mǎnzú suǒyǒu rén.","The reserve is not enough to satisfy everyone."]],
+ o:[{z:"优先产量",p:"Yōuxiān chǎnliàng",e:"Prioritize output",m:{prod:6,res:-5,comp:-3,guid:1},
+     f:["产量好看。居民不满。","Output looks good. Residents are unhappy."]},
+    {z:"优先居民",p:"Yōuxiān jūmín",e:"Prioritize residents",m:{prod:-2,res:-6,comp:6,guid:-1},
+     f:["居民满意。产量下降。","Residents are pleased. Output falls."]},
+    {z:"优先忠诚",p:"Yōuxiān zhōngchéng",e:"Prioritize loyalty",m:{prod:-1,res:-3,comp:-2,guid:6},
+     f:["上级满意。其他都下降。","Superiors are pleased. Everything else falls."]}]}
+];
+
+/* ============================================================
+   GLOSSARY
+   ============================================================ */
+const GLOSS = [
+ ["粮食","liángshi","grain"],
+ ["钢铁","gāngtiě","steel"],
+ ["电力","diànlì","electricity"],
+ ["铜","tóng","copper"],
+ ["煤","méi","coal"],
+ ["储备","chǔbèi","reserve"],
+ ["申请","shēnqǐng","request"],
+ ["需要","xūyào","need"],
+ ["产量","chǎnliàng","output"],
+ ["计划","jìhuà","plan"],
+ ["目标","mùbiāo","target"],
+ ["批准","pīzhǔn","approve"],
+ ["拒绝","jùjué","refuse"],
+ ["上报","shàngbào","escalate"],
+ ["居民","jūmín","residents"],
+ ["工人","gōngrén","workers"],
+ ["主任","zhǔrèn","director"],
+ ["上级","shàngjí","superiors"],
+ ["但是","dànshì","but"],
+ ["因为","yīnwèi","because"],
+ ["如果","rúguǒ","if"],
+ ["必须","bìxū","must"],
+ ["不足","bùzú","insufficient"],
+ ["紧急","jǐnjí","emergency"]
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const KEY = "ministry1_v1";
+const MKEYS = ["prod","res","comp","guid"];
+const MLABEL = {
+  prod:["产量","Chǎnliàng","Production"],
+  res:["储备","Chǔbèi","Reserve"],
+  comp:["民意","Mínyì","Compliance"],
+  guid:["忠诚","Zhōngchéng","Guidance"]
+};
+
+function freshDeck(){
+  const a = [...Array(DOSSIERS.length).keys()];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function freshState(){
+  return {
+    cp:0, mult:1, total:0, done:0,
+    metrics:{prod:50,res:50,comp:50,guid:50},
+    best:500,
+    deck:freshDeck(), idx:0,
+    fast:false, rule:false,
+    py:true, en:false,
+    lastResult:null
+  };
+}
+
+let S;
+try{ S = JSON.parse(localStorage.getItem(KEY)) || freshState(); }
+catch(e){ S = freshState(); }
+if(!S.deck || !S.deck.length) S.deck = freshDeck();
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const round1 = v => Math.round(v*10)/10;
+
+function currentDossier(){
+  if(S.idx >= S.deck.length){ S.deck = freshDeck(); S.idx = 0; }
+  return DOSSIERS[S.deck[S.idx]];
+}
+
+function ministryIndex(){
+  return Math.round((S.metrics.prod + S.metrics.res + S.metrics.comp + S.metrics.guid)/4 * 10);
+}
+
+let toastTimer;
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 2600);
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function renderTop(){
+  $("cp").textContent = S.cp.toFixed(1);
+  $("mult").textContent = "×" + S.mult.toFixed(1);
+  $("idx").textContent = ministryIndex();
+  $("stamped").textContent = S.total;
+  $("best").textContent = S.best;
+  $("prestige").hidden = S.cp < 80;
+}
+
+function renderBars(){
+  const el = $("bars");
+  el.innerHTML = MKEYS.map(k => {
+    const [zh,py,en] = MLABEL[k];
+    const v = S.metrics[k];
+    const cls = v < 25 ? "low" : v < 50 ? "mid" : "ok";
+    return `<div class="bar">
+      <div class="top">
+        <div><span class="zh">${zh}</span><span class="py">${py}</span></div>
+        <span class="num">${v}</span>
+      </div>
+      <div class="track"><div class="fill ${cls}" style="width:${v}%"></div></div>
+      <div class="en" style="font-size:9px;color:var(--dim);letter-spacing:1px">${en}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderGloss(){
+  $("gloss").innerHTML = GLOSS.map(g =>
+    `<div class="gitem">
+       <div><span class="gz">${g[0]}</span><span class="gp">${g[1]}</span></div>
+       <div class="ge">${g[2]}</div>
+     </div>`
+  ).join("");
+  $("hint").innerHTML = S.rule
+    ? "手册已升级：每份文件的关键词都有拼音。先读中文，再看英文。<br><br>四项目标必须平衡。产量高但民意低，会让上级调查你。"
+    : "先读中文。不确定时打开拼音。英文只在真的卡住时用。";
+}
+
+function renderDoc(){
+  const d = currentDossier();
+  $("counter").textContent = `#${String(S.total+1).padStart(3,"0")} · 文件 ${S.idx+1}/${S.deck.length}`;
+
+  const pyStyle = S.py ? "" : "display:none";
+  const enStyle = S.en ? "" : "display:none";
+
+  const lines = d.l.map(l =>
+    `<div class="line">
+       <div class="py" style="${pyStyle}">${l[1]}</div>
+       <div class="zh">${l[0]}</div>
+       <div class="en" style="${enStyle}">${l[2]}</div>
+     </div>`
+  ).join("");
+
+  const head = `
+    <div class="doc-head">
+      <div class="doc-title">${d.t[0]}</div>
+      <div class="doc-py" style="${pyStyle}">${d.t[1]}</div>
+      <div class="doc-en" style="${enStyle}">${d.t[2]}</div>
+      <div class="doc-meta">指导办公室 · 编号 ${String(S.total+1).padStart(3,"0")}</div>
+    </div>`;
+
+  if(S.lastResult){
+    const r = S.lastResult;
+    const o = d.o[r.i];
+    const chips = Object.keys(o.m)
+      .filter(k => o.m[k] !== 0)
+      .map(k => {
+        const v = o.m[k];
+        const [zh] = MLABEL[k];
+        return `<span class="chip ${v>0?'up':'down'}">${zh} ${v>0?'+':''}${v}</span>`;
+      }).join("");
+
+    $("paper").innerHTML = head +
+      `<div class="doc-body">${lines}</div>
+       <div class="result">
+         <div class="stampmark">已盖章</div>
+         <div class="fb-zh">${o.f[0]}</div>
+         <div class="fb-en" style="${S.en?'':'display:none'}">${o.f[1]}</div>
+         <div class="deltas">${chips}</div>
+         <div class="gain">CAREER +<b>${
