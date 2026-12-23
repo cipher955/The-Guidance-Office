@@ -6,87 +6,106 @@
 <title>Ministry 1 — The Guidance Office</title>
 <style>
 :root{--bg:#12140e;--panel:#1b1e15;--panel2:#23271b;--line:#3a4030;--paper:#ded5b8;--ink:#231f15;--red:#8e2f2f;--gold:#b9a05a;--dim:#8d9078}
-*{box-sizing:border-box}html,body{height:100%}
-body{margin:0;background:var(--bg);color:#c9c6b0;font-family:Georgia,serif;display:flex;flex-direction:column;min-height:100vh}
-header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 14px;background:linear-gradient(#1f2318,#171a11);border-bottom:2px solid var(--line)}
-.seal{width:34px;height:34px;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center}
-.t1{font-size:14px;letter-spacing:3px;color:var(--gold);font-weight:bold}.t2{font-size:9px;color:var(--dim)}
-.stats{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
-.stat{border:1px solid var(--line);background:var(--panel);padding:4px 10px;min-width:82px;text-align:center}
-.stat .lbl{display:block;font-size:8px;letter-spacing:1.5px;color:var(--dim)}
-.stat .val{display:block;font-size:15px;color:var(--gold);font-family:'Courier New',monospace;font-weight:bold}
-.toggles{display:flex;gap:10px;font-size:12px;color:var(--dim)}
-.toggles label{display:flex;align-items:center;gap:4px;cursor:pointer}
-.toggles input{accent-color:var(--gold)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#c9c6b0;font-family:Georgia,serif;display:flex;flex-direction:column;min-height:100vh;font-size:16px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 20px;background:linear-gradient(#1f2318,#171a11);border-bottom:2px solid var(--line)}
+.t1{font-size:17px;letter-spacing:3px;color:var(--gold);font-weight:bold}
+.t2{font-size:11px;color:var(--dim);letter-spacing:1.5px;margin-top:2px}
+.stats{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
+.stat{border:1px solid var(--line);background:var(--panel);padding:6px 14px;text-align:center;min-width:90px}
+.stat .lbl{display:block;font-size:10px;letter-spacing:1.5px;color:var(--dim)}
+.stat .val{display:block;font-size:19px;color:var(--gold);font-family:'Courier New',monospace;font-weight:bold}
 button{font-family:Georgia,serif;cursor:pointer}
-.hbtn,.prestige{border:1px solid var(--line);background:var(--panel);color:#c9c6b0;font-size:11px;letter-spacing:1.5px;padding:5px 10px}
-.hbtn:hover{background:var(--panel2);color:#fff}
-.prestige{border-color:var(--red);background:#2a1515;color:#e6b0b0}.prestige:hover{background:var(--red);color:#fff}
-main{display:grid;grid-template-columns:230px 1fr 240px;gap:12px;padding:12px;flex:1;min-height:0}
-aside{background:var(--panel);border:1px solid var(--line);padding:12px;overflow-y:auto;font-size:12px}
-aside h2{margin:0 0 10px;font-size:12px;letter-spacing:2px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:6px}
-aside h2 span{color:var(--dim);font-size:9px;display:block;margin-top:2px}
-.bar{margin-bottom:12px}.bar .top{display:flex;justify-content:space-between;margin-bottom:3px}
-.bar .zh{font-size:13px;color:#d8d4bc}.bar .py{font-size:9px;color:var(--dim);margin-left:5px}
-.bar .num{font-family:'Courier New',monospace;font-size:13px;color:var(--gold)}
-.track{height:8px;background:#0d0f0a;border:1px solid #2c3223}.fill{height:100%;transition:width .35s}
+.helpbtn{border:1px solid var(--line);background:var(--panel);color:#c9c6b0;font-size:13px;letter-spacing:1.5px;padding:8px 14px}
+.helpbtn:hover{background:var(--panel2);color:#fff}
+.prestige{border:1px solid var(--red);background:#2a1515;color:#e6b0b0;font-size:13px;letter-spacing:1.5px;padding:8px 14px}
+.prestige:hover{background:var(--red);color:#fff}
+main{display:grid;grid-template-columns:290px 1fr;gap:16px;padding:16px;flex:1;min-height:0}
+aside{background:var(--panel);border:1px solid var(--line);padding:16px;overflow-y:auto}
+h2{margin:0 0 14px;font-size:14px;letter-spacing:2px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:8px}
+h2 span{display:block;font-size:11px;color:var(--dim);letter-spacing:1px;margin-top:3px}
+.bar{margin-bottom:16px}
+.bar .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.bar .zh{font-size:19px;color:#d8d4bc}
+.bar .py{font-size:12px;color:var(--dim);margin-left:6px}
+.bar .num{font-family:'Courier New',monospace;font-size:17px;color:var(--gold)}
+.track{height:11px;background:#0d0f0a;border:1px solid #2c3223}
+.fill{height:100%;transition:width .4s}
 .fill.low{background:#8e2f2f}.fill.mid{background:#9a8a3f}.fill.ok{background:#6f8a4f}
-.bar .en{font-size:9px;color:var(--dim);letter-spacing:1px;margin-top:2px}
-.office{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
-.upbtn{display:block;width:100%;text-align:left;margin-bottom:6px;border:1px solid var(--line);background:var(--panel2);color:#c9c6b0;padding:6px 8px;font-family:'Courier New',monospace;font-size:11px}
-.upbtn:hover:not(:disabled){background:#2c3223;color:#fff}.upbtn:disabled{opacity:.45;cursor:default}
+.bar .en{font-size:12px;color:var(--dim);letter-spacing:1px;margin-top:2px}
+.section{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.upbtn{display:block;width:100%;text-align:left;margin-bottom:6px;border:1px solid var(--line);background:var(--panel2);color:#c9c6b0;padding:9px 11px;font-family:'Courier New',monospace;font-size:13px}
+.upbtn:hover:not(:disabled){background:#2c3223;color:#fff}
+.upbtn:disabled{opacity:.45;cursor:default}
 .upbtn span{color:var(--gold);float:right}
-.note{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:10px;line-height:1.5;color:var(--dim)}
+.vocab-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vchip{display:inline-flex;flex-direction:column;align-items:center;padding:5px 9px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;border-radius:3px;font-family:'Courier New',monospace}
+.vchip:hover{background:#2c3223}
+.vchip .vz{font-size:16px;color:#d8d4bc}
+.vchip .vp{font-size:10px;color:var(--red);margin-top:1px}
 #desk{display:flex;flex-direction:column;min-height:0}
-.stack-label{font-size:10px;letter-spacing:2px;color:var(--dim);margin-bottom:8px;display:flex;justify-content:space-between}
+.stack-label{font-size:12px;letter-spacing:2px;color:var(--dim);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
 .stack-label b{color:var(--gold)}
-.paper{background:var(--paper);color:var(--ink);padding:20px 24px;font-family:'Courier New',monospace;overflow-y:auto;flex:1;box-shadow:0 6px 20px rgba(0,0,0,.5);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0 1px,transparent 1px 28px);min-height:260px}
-.doc-head{border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:14px}
-.doc-title{font-size:19px;font-weight:bold}.doc-py{font-size:11px;color:var(--red);margin-top:2px}
-.doc-en{font-size:11px;color:#5a5340;font-style:italic;margin-top:2px}
-.doc-meta{font-size:9px;color:#6b644e;margin-top:8px;letter-spacing:1px}
-.doc-body{margin-bottom:14px}
-.line{margin-bottom:10px;padding-left:6px;border-left:2px solid rgba(35,31,21,.15)}
-.line .py{font-size:10px;color:var(--red)}.line .zh{font-size:16px;line-height:1.5}
-.line .en{font-size:11px;color:#5a5340;font-style:italic;margin-top:2px}
-.doc-options{display:grid;gap:7px}
-.stamp{display:block;width:100%;text-align:left;border:2px solid var(--ink);background:rgba(0,0,0,.04);padding:8px 12px;font-family:'Courier New',monospace;color:var(--ink);transition:.12s}
-.stamp:hover{background:var(--ink);color:var(--paper);transform:translateX(3px)}
-.stamp .sz{font-size:14px;font-weight:bold;display:block}
-.stamp .sp{font-size:10px;color:var(--red);display:block}.stamp:hover .sp{color:#d9b0b0}
-.stamp .se{font-size:10px;font-style:italic;color:#5a5340;display:block}.stamp:hover .se{color:#cbbfa0}
-.result{border-top:2px solid var(--ink);padding-top:12px;margin-top:6px}
-.stampmark{display:inline-block;border:3px solid var(--red);color:var(--red);padding:3px 12px;font-size:14px;letter-spacing:3px;font-weight:bold;transform:rotate(-4deg);margin-bottom:10px;font-family:Georgia,serif}
-.fb-zh{font-size:14px;line-height:1.5}.fb-en{font-size:11px;color:#5a5340;font-style:italic;margin-top:2px}
-.deltas{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
-.chip{font-size:11px;padding:2px 7px;border:1px solid var(--ink);font-family:'Courier New',monospace}
-.chip.up{background:#4f6b3a;color:#e8f0dd;border-color:#4f6b3a}.chip.down{background:#7a2f2f;color:#f0dddd;border-color:#7a2f2f}
-.gain{font-size:12px;color:#5a5340;margin-bottom:10px}.gain b{color:var(--ink)}
-.nextbtn{border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:8px 18px;font-family:'Courier New',monospace;font-size:13px;letter-spacing:1px}
+.paper{background:var(--paper);color:var(--ink);padding:28px 34px;font-family:Georgia,serif;overflow-y:auto;flex:1;box-shadow:0 8px 24px rgba(0,0,0,.55);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0 1px,transparent 1px 34px);min-height:300px;line-height:1.95}
+.doc-title{font-size:26px;font-weight:bold;letter-spacing:.5px;margin-bottom:4px}
+.doc-title-zh{font-size:19px;color:var(--red);font-family:'Courier New',monospace;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.line{font-size:20px;line-height:2.1;margin-bottom:16px}
+.line .len{font-size:14px;color:#5a5340;font-style:italic;margin-top:2px;padding-left:8px;border-left:2px solid #5a5340;display:none}
+body.show-en .line .len{display:block}
+.chip{display:inline-block;text-align:center;vertical-align:middle;padding:0 7px 3px;margin:0 2px;border-bottom:2px solid var(--red);cursor:pointer;font-family:'Courier New',monospace;line-height:1.1;transition:.15s}
+.chip:hover{background:rgba(142,47,47,.13)}
+.chip .cz{display:block;font-size:21px;font-weight:bold;color:var(--ink)}
+.chip .cp{display:block;font-size:11px;color:var(--red);margin-top:2px}
+body.no-py .chip .cp{display:none}
+.chip .ce{display:none}
+.line .ctext{font-size:22px}
+.doc-options{display:grid;gap:11px;margin-top:22px}
+.stamp{display:block;width:100%;text-align:left;border:2px solid var(--ink);background:rgba(0,0,0,.04);padding:13px 16px;font-family:'Courier New',monospace;color:var(--ink);transition:.12s;font-size:17px}
+.stamp:hover{background:var(--ink);color:var(--paper);transform:translateX(4px)}
+.stamp .sz{font-size:19px;font-weight:bold;display:block}
+.stamp:hover .chip .cz{color:var(--paper)}
+.stamp:hover .chip .cp{color:#d9b0b0}
+.stamp:hover .chip{border-bottom-color:#d9b0b0}
+.stamp .sp{font-size:12px;color:var(--red);display:block;margin-top:2px;font-style:italic}
+.stamp:hover .sp{color:#d9b0b0}
+.result{border-top:2px solid var(--ink);padding-top:18px;margin-top:16px}
+.stampmark{display:inline-block;border:3px solid var(--red);color:var(--red);padding:5px 18px;font-size:17px;letter-spacing:3px;font-weight:bold;transform:rotate(-4deg);margin-bottom:14px}
+.fb{font-size:19px;line-height:1.55}
+.fb-en{font-size:14px;color:#5a5340;font-style:italic;margin-top:4px}
+.deltas{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.dchip{font-size:14px;padding:4px 11px;border:1px solid var(--ink);font-family:'Courier New',monospace}
+.dchip.up{background:#4f6b3a;color:#e8f0dd;border-color:#4f6b3a}
+.dchip.down{background:#7a2f2f;color:#f0dddd;border-color:#7a2f2f}
+.gain{font-size:16px;color:#5a5340;margin-bottom:14px}
+.gain b{color:var(--ink)}
+.nextbtn{border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:11px 26px;font-family:'Courier New',monospace;font-size:17px;letter-spacing:1px}
 .nextbtn:hover{background:var(--red);border-color:var(--red)}
-.gitem{display:flex;justify-content:space-between;gap:6px;padding:2px 0;border-bottom:1px dotted #2c3223}
-.gitem .gz{color:#d8d4bc;font-size:12px}.gitem .gp{color:var(--dim);font-size:9px;display:block}
-.gitem .ge{color:var(--dim);font-size:10px;text-align:right;max-width:110px}
-.hint{margin-top:10px;padding:8px;border:1px dashed var(--line);font-size:10px;line-height:1.5;color:var(--dim);background:#0f110b}
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:#2a1c1c;border:1px solid var(--red);color:#e8c0c0;padding:8px 16px;font-size:12px;opacity:0;transition:.3s;pointer-events:none;z-index:50}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#2a1c1c;border:1px solid var(--red);color:#e8c0c0;padding:11px 22px;font-size:15px;opacity:0;transition:.3s;pointer-events:none;z-index:50}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-#modal{position:fixed;inset:0;background:rgba(8,10,6,.88);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+#modal{position:fixed;inset:0;background:rgba(8,10,6,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
 #modal.show{display:flex}
-.modal-box{max-width:560px;background:var(--paper);color:var(--ink);padding:26px 30px;border:2px solid var(--ink);font-family:'Courier New',monospace;box-shadow:0 20px 60px rgba(0,0,0,.8);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0 1px,transparent 1px 28px)}
-.modal-box h1{font-size:18px;letter-spacing:2px;margin:0 0 4px}
-.modal-box .sub{font-size:10px;color:var(--red);letter-spacing:1px;margin-bottom:16px}
-.modal-box h2{font-size:13px;letter-spacing:1px;margin:16px 0 6px}
-.modal-box p,.modal-box ol{font-size:13px;line-height:1.6;margin:0 0 8px}
-.modal-box ol{padding-left:22px}.modal-box b{color:var(--red)}
-.beginbtn{display:block;width:100%;margin-top:16px;padding:10px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-family:'Courier New',monospace;font-size:14px;letter-spacing:2px}
+.modal-box{max-width:620px;background:var(--paper);color:var(--ink);padding:32px 38px;border:2px solid var(--ink);font-family:'Courier New',monospace;max-height:92vh;overflow-y:auto}
+.modal-box h1{font-size:22px;letter-spacing:2px;margin:0 0 6px}
+.modal-box .sub{font-size:12px;color:var(--red);letter-spacing:1px;margin-bottom:22px}
+.modal-box h2{font-size:16px;letter-spacing:1px;margin:22px 0 10px;color:var(--ink);border:none;padding:0}
+.modal-box p,.modal-box li{font-size:16px;line-height:1.75;margin:0 0 10px}
+.modal-box ol{padding-left:26px}
+.modal-box b{color:var(--red)}
+.beginbtn{display:block;width:100%;margin-top:22px;padding:14px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-family:'Courier New',monospace;font-size:17px;letter-spacing:2px}
 .beginbtn:hover{background:var(--red);border-color:var(--red)}
-@media(max-width:920px){main{grid-template-columns:1fr}aside{max-height:200px}.stats{margin-left:0}}
+.toggles{display:flex;gap:14px;font-size:13px;color:var(--dim)}
+.toggles label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.toggles input{accent-color:var(--gold);width:16px;height:16px}
+@media(max-width:900px){main{grid-template-columns:1fr}aside{max-height:230px}.stats{margin-left:0}}
 </style>
 </head>
 <body>
 <header>
-  <div class="seal">★</div>
-  <div><div class="t1">MINISTRY 1</div><div class="t2">THE GUIDANCE OFFICE · 指导办公室</div></div>
+  <div>
+    <div class="t1">MINISTRY 1</div>
+    <div class="t2">THE GUIDANCE OFFICE · 指导办公室</div>
+  </div>
   <div class="stats">
     <div class="stat"><span class="lbl">CAREER</span><span class="val" id="cp">0</span></div>
     <div class="stat"><span class="lbl">MULT</span><span class="val" id="mult">×1.0</span></div>
@@ -97,189 +116,299 @@ aside h2 span{color:var(--dim);font-size:9px;display:block;margin-top:2px}
     <label><input type="checkbox" id="pyT" checked> 拼音</label>
     <label><input type="checkbox" id="enT"> English</label>
   </div>
-  <button id="helpBtn" class="hbtn">? HELP</button>
-  <button id="prestige" class="prestige" hidden>重组 REORGANIZE</button>
+  <button id="helpBtn" class="helpbtn">? HELP</button>
+  <button id="prestige" class="prestige" hidden>重组</button>
 </header>
 <main>
   <aside>
     <h2>部内账本 <span>MINISTRY LEDGER</span></h2>
     <div id="bars"></div>
-    <div class="office">
+    <div class="section">
       <h2>办公室 <span>OFFICE</span></h2>
       <button class="upbtn" id="upFast">快印 FAST STAMP <span>40</span></button>
       <button class="upbtn" id="upRule">手册 RULEBOOK <span>30</span></button>
     </div>
-    <div class="note">平衡四项指标。任何一项到 0，上级会调查。<br>BEST: <b id="best">500</b></div>
+    <div class="section">
+      <h2>已学词汇 <span>WORDS LEARNED · <span id="vcount">0</span></span></h2>
+      <div class="vocab-chips" id="vocab"></div>
+    </div>
   </aside>
   <section id="desk">
-    <div class="stack-label"><span>今日文件 · <b>DAILY DOSSIER</b></span><span id="counter"></span></div>
+    <div class="stack-label">
+      <span>今日文件 · <b>DAILY DOSSIER</b></span>
+      <span id="counter"></span>
+    </div>
     <div id="paper" class="paper"></div>
   </section>
-  <aside>
-    <h2>手册 <span>RULEBOOK</span></h2>
-    <div id="gloss"></div>
-    <div class="hint" id="hint"></div>
-  </aside>
 </main>
 <div id="toast"></div>
 <div id="modal">
   <div class="modal-box">
     <h1>MINISTRY 1: THE GUIDANCE OFFICE</h1>
-    <div class="sub">指导办公室 · A LANGUAGE GAME</div>
+    <div class="sub">指导办公室 · A BEGINNER MANDARIN GAME</div>
     <h2>WHAT YOU DO</h2>
-    <p>You are a Guidance Officer on Governor's Island. Each day a dossier arrives in <b>Mandarin</b>. Read it, choose a stamp, watch the ledger move.</p>
+    <p>You are a Guidance Officer on Governor's Island. Each day a dossier arrives. You read it, click a stamp, and the ministry's ledger moves.</p>
     <h2>HOW TO PLAY</h2>
     <ol>
-      <li><b>Read</b> the document in the center.</li>
-      <li><b>Click a stamp</b> — Approve, Deny, or Escalate.</li>
-      <li><b>See the result:</b> ledger moves, Career Points rise, consequence line appears.</li>
+      <li><b>Read</b> the document. At first it is mostly English — key words are in <b style="color:#8e2f2f">red Chinese</b>.</li>
+      <li><b>Click any red word</b> to hear it spoken in Mandarin.</li>
+      <li><b>Click a stamp</b> at the bottom — Approve, Deny, or Escalate.</li>
+      <li><b>See the result:</b> the ledger moves, you earn Career Points, a consequence appears.</li>
       <li><b>Click NEXT</b> for the next dossier.</li>
     </ol>
+    <h2>LEARNING MANDARIN</h2>
+    <p>Dossier 1 uses English with 5 Chinese words. Each dossier introduces a few more and pushes more of the text into Chinese. By Dossier 6 the whole report is in Chinese with English translations. You learn words through the dossiers, not from a list.</p>
+    <h2>AUDIO</h2>
+    <p>Click any Chinese word to hear it. If you hear nothing, your browser may not have a Mandarin voice — try Chrome or Edge, or install a Chinese TTS voice in your system settings.</p>
     <h2>THE GOAL</h2>
     <p>Balance <b>Production, Reserve, Compliance, Guidance</b>. Every choice moves at least two in opposite directions. Career Points <b>never go down</b> — that is your permanent progress. At 80 CP you can Reorganize for a permanent multiplier.</p>
-    <h2>TIPS</h2>
-    <p>Pinyin is on. Turn on English only if stuck. Turn pinyin off when ready.</p>
     <button class="beginbtn" id="beginBtn">BEGIN · 开始</button>
   </div>
 </div>
 <script>
 const D=[
-{t:["粮食分配申请","Liángshi fēnpèi","Grain Allocation"],
- l:[["皇后区申请四百吨粮食。","Huánghòu Qū shēnqǐng sìbǎi dūn liángshi.","Queens requests 400 tons of grain."],
-    ["布鲁克林申请三百吨粮食。","Bùlǔkèlín shēnqǐng sānbǎi dūn liángshi.","Brooklyn requests 300 tons."],
-    ["皇后区去年完成百分之一百零八。","Huánghòu Qū qùnián wánchéng 108%.","Queens completed 108% last year."],
-    ["粮食储备只有一千二百吨。","Liángshi chǔbèi zhǐyǒu 1,200 dūn.","Reserve is only 1,200 tons."]],
- o:[{z:"批准皇后区",p:"Pīzhǔn Huánghòu Qū",e:"Approve Queens",m:{prod:6,res:-8,comp:1,guid:0},f:["皇后区产量上升。布鲁克林住房下降。","Queens output rises. Brooklyn housing falls."]},
-    {z:"批准布鲁克林",p:"Pīzhǔn Bùlǔkèlín",e:"Approve Brooklyn",m:{prod:-2,res:-6,comp:4,guid:1},f:["布鲁克林住房进展。粮食储备紧张。","Brooklyn housing progresses. Reserve tightens."]},
-    {z:"上报上级",p:"Shàngbào shàngjí",e:"Escalate",m:{prod:0,res:0,comp:-2,guid:3},f:["上级注意到你的谨慎。两个区都不满。","Superiors note your caution. Both districts unhappy."]}]},
-{t:["钢铁分配","Gāngtiě fēnpèi","Steel Allocation"],
- l:[["北岸工厂申请八百吨钢铁。","Běi'àn gōngchǎng shēnqǐng 800 dūn gāngtiě.","North Shore Factory requests 800 tons of steel."],
-    ["长岛电站需要六百吨维修。","Chángdǎo diànzhàn xūyào 600 dūn wéixiū.","Long Island Station needs 600 tons for repairs."],
-    ["钢铁储备只有一千五百吨。","Gāngtiě chǔbèi zhǐyǒu 1,500 dūn.","Steel reserve is only 1,500 tons."]],
- o:[{z:"批准北岸工厂",p:"Pīzhǔn Běi'àn",e:"Approve North Shore",m:{prod:7,res:-10,comp:0,guid:0},f:["工厂产量上升。电站维修推迟。","Factory output rises. Station repairs delayed."]},
-    {z:"批准长岛电站",p:"Pīzhǔn Chángdǎo",e:"Approve Long Island",m:{prod:-1,res:-8,comp:5,guid:1},f:["电力稳定。工厂产量下降。","Power is stable. Factory output falls."]},
-    {z:"平均分配",p:"Píngjūn fēnpèi",e:"Split evenly",m:{prod:2,res:-12,comp:2,guid:-1},f:["两边都不够。储备下降很多。","Neither gets enough. Reserve drops."]}]},
-{t:["电力申请","Diànlì shēnqǐng","Electricity Request"],
- l:[["曼哈顿申请更多电力。","Mànhādùn shēnqǐng gèng duō diànlì.","Manhattan requests more power."],
-    ["布朗克斯医院需要电力。","Bùlǎngkèsī yīyuàn xūyào diànlì.","Bronx Hospital needs power."],
-    ["这个季度电力不足。","Zhège jìdù diànlì bùzú.","Power is insufficient this quarter."]],
- o:[{z:"批准曼哈顿",p:"Pīzhǔn Mànhādùn",e:"Approve Manhattan",m:{prod:2,res:-6,comp:5,guid:0},f:["居民满意。医院电力不足。","Residents satisfied. Hospital lacks power."]},
-    {z:"批准医院",p:"Pīzhǔn yīyuàn",e:"Approve hospital",m:{prod:0,res:-5,comp:3,guid:2},f:["医院稳定。曼哈顿不高兴。","Hospital stable. Manhattan unhappy."]},
-    {z:"拒绝两个申请",p:"Jùjué liǎng gè",e:"Reject both",m:{prod:-2,res:4,comp:-5,guid:-1},f:["储备上升。居民抱怨。","Reserve rises. Residents complain."]}]},
-{t:["东河工厂季度计划","Dōnghé gōngchǎng jìhuà","East River Plan"],
- l:[["东河工厂提出季度计划。","Dōnghé gōngchǎng tíchū jìdù jìhuà.","East River Factory submits a quarterly plan."],
-    ["计划产量一万二千件。","Jìhuà chǎnliàng 12,000 jiàn.","Planned output: 12,000 units."],
-    ["去年完成百分之八十二。","Qùnián wánchéng 82%.","Last year it completed 82%."],
-    ["主任说：如果给足电力，可以完成。","Zhǔrèn shuō: rúguǒ gěi zú diànlì, kěyǐ wánchéng.","Director: if given enough power, it can be done."]],
- o:[{z:"批准原计划",p:"Pīzhǔn yuán jìhuà",e:"Approve as submitted",m:{prod:8,res:-6,comp:0,guid:-2},f:["你签了字。如果失败，是你的责任。","You signed it. If it fails, it is on you."]},
-    {z:"降低目标",p:"Jiàngdī mùbiāo",e:"Reduce target",m:{prod:2,res:-3,comp:1,guid:1},f:["目标容易完成。上级说你不够进取。","Target is easy. Superiors say you lack ambition."]},
-    {z:"拒绝，要求重写",p:"Jùjué, chóngxiě",e:"Reject, demand revision",m:{prod:-3,res:2,comp:-2,guid:0},f:["主任不高兴。时间浪费了。","Director unhappy. Time wasted."]}]},
-{t:["哈莱姆检查报告","Hālèimǔ jiǎnchá","Harlem Inspection"],
- l:[["哈莱姆配送中心检查报告。","Hālèimǔ pèisòng zhōngxīn jiǎnchá.","Inspection: Harlem Distribution Center."],
-    ["库存少了百分之十五。","Kùcún shǎo le 15%.","Inventory is short by 15%."],
-    ["主任的儿子得到优先住房。","Zhǔrèn de érzi dédào yōuxiān zhùfáng.","The director's son got priority housing."],
-    ["三个职员申请调到外地。","Sān gè zhíyuán shēnqǐng diào wàidì.","Three clerks request transfer."]],
- o:[{z:"处罚主任",p:"Chǔfá zhǔrèn",e:"Punish director",m:{prod:-2,res:2,comp:2,guid:4},f:["上级满意。中心效率下降。","Superiors pleased. Center efficiency drops."]},
-    {z:"掩盖问题",p:"Yǎngài wèntí",e:"Cover it up",m:{prod:1,res:-2,comp:-1,guid:-3},f:["主任欠你人情。风险还在。","Director owes you. Risk remains."]},
-    {z:"调动职员，警告主任",p:"Diàodòng, jǐnggào",e:"Transfer clerks, warn director",m:{prod:0,res:0,comp:3,guid:1},f:["职员离开。主任被警告。","Clerks leave. Director warned."]}]},
-{t:["长岛变压器故障","Chángdǎo biànyāqì","Long Island Transformer"],
- l:[["长岛变压器坏了。","Chángdǎo biànyāqì huài le.","A transformer on Long Island is broken."],
-    ["需要三百吨铜和四十个技术员。","Xūyào 300 dūn tóng hé 40 gè jìshùyuán.","Needs 300 tons of copper and 40 technicians."],
-    ["四十八小时内，二十万居民会没电。","48 xiǎoshí nèi, 200,000 jūmín méi diàn.","Within 48 hours, 200,000 residents lose power."]],
- o:[{z:"全部批准",p:"Quánbù pīzhǔn",e:"Approve everything",m:{prod:-4,res:-10,comp:7,guid:0},f:["电力恢复。储备下降很多。","Power restored. Reserve drops sharply."]},
-    {z:"批准一半",p:"Pīzhǔn yībàn",e:"Approve half",m:{prod:-1,res:-5,comp:2,guid:1},f:["部分恢复。居民等待。","Partial restoration. Residents wait."]},
-    {z:"拒绝，先上报",p:"Jùjué, shàngbào",e:"Refuse, escalate",m:{prod:0,res:0,comp:-6,guid:3},f:["上级接手。居民愤怒。","Superiors take over. Residents angry."]}]},
-{t:["冬季煤储备","Dōngjì méi chǔbèi","Winter Coal Reserve"],
- l:[["冬天快到了。","Dōngtiān kuài dào le.","Winter is coming."],
-    ["居民需要煤取暖。","Jūmín xūyào méi qǔnuǎn.","Residents need coal for heating."],
-    ["电厂需要煤发电。","Diànchǎng xūyào méi fādiàn.","Power plant needs coal for electricity."],
-    ["煤储备只有两千吨。","Méi chǔbèi zhǐyǒu 2,000 dūn.","Coal reserve is only 2,000 tons."]],
- o:[{z:"优先居民",p:"Yōuxiān jūmín",e:"Prioritize residents",m:{prod:-3,res:-6,comp:6,guid:0},f:["居民温暖。电力下降。","Residents warm. Power falls."]},
-    {z:"优先电厂",p:"Yōuxiān diànchǎng",e:"Prioritize power plant",m:{prod:5,res:-6,comp:-4,guid:0},f:["电力上升。居民寒冷。","Power rises. Residents cold."]},
-    {z:"平均分配",p:"Píngjūn fēnpèi",e:"Split evenly",m:{prod:1,res:-8,comp:1,guid:0},f:["两边都不够。","Neither side gets enough."]}]},
-{t:["外交部请求","Wàijiāobù qǐngqiú","External Affairs Request"],
- l:[["外交部要求二百个干部。","Wàijiāobù yāoqiú 200 gè gànbù.","External Affairs requests 200 cadres."],
-    ["他们给五千吨粮食。","Tāmen gěi 5,000 dūn liángshi.","They offer 5,000 tons of grain."],
-    ["三十天内必须决定。","30 tiān nèi bìxū juédìng.","A decision is required within 30 days."]],
- o:[{z:"同意",p:"Tóngyì",e:"Agree",m:{prod:-3,res:8,comp:-2,guid:2},f:["粮食增加。干部离开。","Grain increases. Cadres leave."]},
-    {z:"拒绝",p:"Jùjué",e:"Refuse",m:{prod:0,res:-1,comp:2,guid:-1},f:["干部留下。外交部不满。","Cadres stay. External Affairs unhappy."]},
-    {z:"上报部长",p:"Shàngbào bùzhǎng",e:"Escalate to Minister",m:{prod:0,res:0,comp:0,guid:3},f:["部长接手。你安全了。","Minister takes over. You are safe."]}]},
-{t:["干部区住房","Gànbù qū zhùfáng","Cadre Quarter Housing"],
- l:[["干部区申请新房。","Gànbù qū shēnqǐng xīn fáng.","Cadre Quarter requests new housing."],
-    ["工人区也需要新房。","Gōngrén qū yě xūyào xīn fáng.","Workers' District also needs housing."],
-    ["水泥只够一个区。","Shuǐní zhǐ gòu yīgè qū.","There is only enough cement for one district."]],
- o:[{z:"批准干部区",p:"Pīzhǔn gànbù qū",e:"Approve Cadre Quarter",m:{prod:0,res:-6,comp:-2,guid:5},f:["干部满意。工人抱怨。","Cadres pleased. Workers complain."]},
-    {z:"批准工人区",p:"Pīzhǔn gōngrén qū",e:"Approve Workers' District",m:{prod:0,res:-6,comp:5,guid:-3},f:["工人满意。干部不满。","Workers pleased. Cadres unhappy."]},
-    {z:"平均分配",p:"Píngjūn fēnpèi",e:"Split evenly",m:{prod:0,res:-8,comp:1,guid:1},f:["两边都不够。","Neither side gets enough."]}]},
-{t:["粮食储备过低","Liángshi chǔbèi guò dī","Grain Reserve Too Low"],
- l:[["粮食储备低于一千吨。","Liángshi chǔbèi dīyú 1,000 dūn.","Grain reserve is below 1,000 tons."],
-    ["可以进口，但是很贵。","Kěyǐ jìnkǒu, dànshì hěn guì.","Can import, but it is expensive."],
-    ["也可以减少配给。","Yě kěyǐ jiǎnshǎo pèijǐ.","Or rations can be reduced."],
-    ["居民会不满意。","Jūmín huì bù mǎnyì.","Residents will be dissatisfied."]],
- o:[{z:"进口粮食",p:"Jìnkǒu liángshi",e:"Import grain",m:{prod:0,res:10,comp:2,guid:-2},f:["储备恢复。上级不喜欢花钱。","Reserve recovers. Superiors dislike spending."]},
-    {z:"减少配给",p:"Jiǎnshǎo pèijǐ",e:"Reduce rations",m:{prod:0,res:6,comp:-6,guid:0},f:["储备上升。居民不满。","Reserve rises. Residents unhappy."]},
-    {z:"什么都不做",p:"Shénme dōu bù zuò",e:"Do nothing",m:{prod:0,res:-4,comp:-3,guid:-1},f:["问题还在。","The problem remains."]}]},
-{t:["医院发电机","Yīyuàn fādòngjī","Hospital Generator"],
- l:[["医院发电机坏了。","Yīyuàn fādòngjī huài le.","The hospital generator is broken."],
-    ["需要燃料和零件。","Xūyào ránliào hé língjiàn.","It needs fuel and parts."],
-    ["工厂可以给零件，但是要停电。","Gōngchǎng kěyǐ gěi língjiàn, dànshì tíngdiàn.","Factory can supply parts, but will lose power."],
-    ["医院有三百个病人。","Yīyuàn yǒu 300 gè bìngrén.","The hospital has 300 patients."]],
- o:[{z:"给医院零件",p:"Gěi yīyuàn língjiàn",e:"Give hospital parts",m:{prod:-4,res:-3,comp:6,guid:1},f:["医院恢复。工厂停电。","Hospital recovers. Factory loses power."]},
-    {z:"不给",p:"Bù gěi",e:"Do not give",m:{prod:2,res:0,comp:-6,guid:0},f:["工厂正常。病人危险。","Factory runs. Patients in danger."]},
-    {z:"上报",p:"Shàngbào",e:"Escalate",m:{prod:0,res:0,comp:-2,guid:2},f:["上级决定。","Superiors decide."]}]},
-{t:["年度报告","Niándù bàogào","Annual Report"],
- l:[["年度报告需要数字。","Niándù bàogào xūyào shùzì.","The annual report needs numbers."],
-    ["部长要求产量上升。","Bùzhǎng yāoqiú chǎnliàng shàngshēng.","The Minister demands rising output."],
-    ["上级要求忠诚。","Shàngjí yāoqiú zhōngchéng.","Superiors demand loyalty."],
-    ["储备不够满足所有人。","Chǔbèi bù gòu mǎnzú suǒyǒu rén.","The reserve cannot satisfy everyone."]],
- o:[{z:"优先产量",p:"Yōuxiān chǎnliàng",e:"Prioritize output",m:{prod:6,res:-5,comp:-3,guid:1},f:["产量好看。居民不满。","Output looks good. Residents unhappy."]},
-    {z:"优先居民",p:"Yōuxiān jūmín",e:"Prioritize residents",m:{prod:-2,res:-6,comp:6,guid:-1},f:["居民满意。产量下降。","Residents pleased. Output falls."]},
-    {z:"优先忠诚",p:"Yōuxiān zhōngchéng",e:"Prioritize loyalty",m:{prod:-1,res:-3,comp:-2,guid:6},f:["上级满意。其他都下降。","Superiors pleased. Everything else falls."]}]}
+{level:1,newWords:[["粮食","liángshi","grain"],["吨","dūn","ton"],["申请","shēnqǐng","request"],["批准","pīzhǔn","approve"],["拒绝","jùjué","refuse"]],
+ title:"Grain Allocation",titleZh:"粮食分配",
+ lines:[
+  {text:"Queens District {申请|shēnqǐng} 400 {吨|dūn} of {粮食|liángshi}."},
+  {text:"Brooklyn {申请|shēnqǐng} 300 {吨|dūn} of {粮食|liángshi}."},
+  {text:"Reserve is only 1,200 tons."}],
+ options:[
+  {label:"{批准|pīzhǔn} Queens",m:{prod:6,res:-8,comp:1,guid:0},f:["Queens output rises. Brooklyn housing falls behind.","皇后区产量上升。布鲁克林住房下降。"]},
+  {label:"{批准|pīzhǔn} Brooklyn",m:{prod:-2,res:-6,comp:4,guid:1},f:["Brooklyn housing progresses. Grain reserve tightens.","布鲁克林住房进展。粮食储备紧张。"]},
+  {label:"{拒绝|jùjué} both",m:{prod:-2,res:4,comp:-5,guid:-1},f:["Reserve rises. Residents complain.","储备上升。居民抱怨。"]}]},
+
+{level:1,newWords:[["钢铁","gāngtiě","steel"],["储备","chǔbèi","reserve"],["需要","xūyào","need"]],
+ title:"Steel Allocation",titleZh:"钢铁分配",
+ lines:[
+  {text:"North Shore Factory {申请|shēnqǐng} 800 {吨|dūn} of {钢铁|gāngtiě}."},
+  {text:"Power station {需要|xūyào} 600 {吨|dūn} for repairs."},
+  {text:"{钢铁|gāngtiě} {储备|chǔbèi} is only 1,500 {吨|dūn}."}],
+ options:[
+  {label:"{批准|pīzhǔn} factory",m:{prod:7,res:-10,comp:0,guid:0},f:["Factory output rises. Repairs delayed.","工厂产量上升。电站维修推迟。"]},
+  {label:"{批准|pīzhǔn} power station",m:{prod:-1,res:-8,comp:5,guid:1},f:["Power stable. Factory output falls.","电力稳定。工厂产量下降。"]},
+  {label:"{拒绝|jùjué} both",m:{prod:-2,res:4,comp:-3,guid:0},f:["Reserve rises. Both sides complain.","储备上升。两边都抱怨。"]}]},
+
+{level:2,newWords:[["电力","diànlì","electricity"],["工厂","gōngchǎng","factory"],["医院","yīyuàn","hospital"],["居民","jūmín","residents"]],
+ title:"Electricity Request",titleZh:"电力申请",
+ lines:[
+  {text:"Manhattan {申请|shēnqǐng} more {电力|diànlì}."},
+  {text:"The Bronx {医院|yīyuàn} {需要|xūyào} {电力|diànlì}."},
+  {text:"The {工厂|gōngchǎng} {需要|xūyào} {电力|diànlì} too."},
+  {text:"{居民|jūmín} are unhappy."}],
+ options:[
+  {label:"{批准|pīzhǔn} Manhattan",m:{prod:2,res:-6,comp:5,guid:0},f:["Residents satisfied. Hospital lacks power.","居民满意。医院电力不足。"]},
+  {label:"{批准|pīzhǔn} the {医院|yīyuàn}",m:{prod:0,res:-5,comp:3,guid:2},f:["Hospital stable. Manhattan unhappy.","医院稳定。曼哈顿不高兴。"]},
+  {label:"{拒绝|jùjué} both",m:{prod:-2,res:4,comp:-5,guid:-1},f:["Reserve rises. Residents complain.","储备上升。居民抱怨。"]}]},
+
+{level:2,newWords:[["铜","tóng","copper"],["上报","shàngbào","escalate"],["工人","gōngrén","worker"]],
+ title:"Copper Reserve",titleZh:"铜储备",
+ lines:[
+  {text:"The substation {需要|xūyào} 300 {吨|dūn} of {铜|tóng}."},
+  {text:"The {工厂|gōngchǎng} {需要|xūyào} 200 {吨|dūn} of {铜|tóng}."},
+  {text:"{铜|tóng} {储备|chǔbèi} is only 340 {吨|dūn}."},
+  {text:"{工人|gōngrén} are tired."}],
+ options:[
+  {label:"{批准|pīzhǔn} substation",m:{prod:-1,res:-8,comp:6,guid:1},f:["Residents have power. Factory output falls.","居民有电。工厂产量下降。"]},
+  {label:"{批准|pīzhǔn} {工厂|gōngchǎng}",m:{prod:5,res:-6,comp:-4,guid:0},f:["Factory output rises. Residents lose power.","工厂产量上升。居民没电。"]},
+  {label:"{上报|shàngbào} to superiors",m:{prod:0,res:0,comp:-3,guid:2},f:["Superiors take over. Residents wait.","上级接手。居民等待。"]}]},
+
+{level:3,newWords:[["煤","méi","coal"],["主任","zhǔrèn","director"],["但是","dànshì","but"]],
+ title:"Winter Coal",titleZh:"冬季煤",
+ lines:[
+  {text:"{工厂|gōngchǎng}{主任|zhǔrèn}{申请|shēnqǐng}{煤|méi}。",en:"The factory director requests coal."},
+  {text:"{居民|jūmín}{需要|xūyào}{煤|méi}。",en:"Residents need coal."},
+  {text:"{但是|dànshì}{煤|méi}{储备|chǔbèi}只有一千{吨|dūn}。",en:"But the coal reserve is only 1,000 tons."}],
+ options:[
+  {label:"{批准|pīzhǔn}{工厂|gōngchǎng}",m:{prod:5,res:-6,comp:-3,guid:0},f:["Power rises. Residents are cold.","电力上升。居民寒冷。"]},
+  {label:"{批准|pīzhǔn}{居民|jūmín}",m:{prod:-2,res:-6,comp:6,guid:0},f:["Residents are warm. Power falls.","居民温暖。电力下降。"]},
+  {label:"{上报|shàngbào}",m:{prod:0,res:0,comp:-2,guid:3},f:["Superiors decide.","上级决定。"]}]},
+
+{level:4,newWords:[["如果","rúguǒ","if"],["必须","bìxū","must"],["也","yě","also"]],
+ title:"Annual Report",titleZh:"年度报告",
+ lines:[
+  {text:"{主任|zhǔrèn}{需要|xūyào}{粮食|liángshi}。",en:"The director needs grain."},
+  {text:"{居民|jūmín}{需要|xūyào}{电力|diànlì}。",en:"Residents need electricity."},
+  {text:"{工厂|gōngchǎng}{也|yě}{需要|xūyào}{煤|méi}。",en:"The factory also needs coal."},
+  {text:"{但是|dànshì}{如果|rúguǒ}{储备|chǔbèi}不够，{必须|bìxū}{上报|shàngbào}。",en:"But if the reserve is not enough, you must escalate."}],
+ options:[
+  {label:"{批准|pīzhǔn}{粮食|liángshi}",m:{prod:0,res:-6,comp:5,guid:0},f:["Residents eat. Reserve falls.","居民有粮。储备下降。"]},
+  {label:"{批准|pīzhǔn}{电力|diànlì}",m:{prod:4,res:-5,comp:2,guid:0},f:["Power rises. Grain reserve unchanged.","电力上升。粮食不变。"]},
+  {label:"{上报|shàngbào}",m:{prod:0,res:0,comp:-1,guid:4},f:["Superiors decide. You stay safe.","上级决定。你安全了。"]}]}
 ];
-const G=[["粮食","liángshi","grain"],["钢铁","gāngtiě","steel"],["电力","diànlì","power"],["铜","tóng","copper"],["煤","méi","coal"],["储备","chǔbèi","reserve"],["申请","shēnqǐng","request"],["需要","xūyào","need"],["产量","chǎnliàng","output"],["计划","jìhuà","plan"],["批准","pīzhǔn","approve"],["拒绝","jùjué","refuse"],["上报","shàngbào","escalate"],["居民","jūmín","residents"],["工人","gōngrén","workers"],["主任","zhǔrèn","director"],["上级","shàngjí","superiors"],["但是","dànshì","but"],["如果","rúguǒ","if"],["必须","bìxū","must"]];
-const K="ministry1_v3",MK=["prod","res","comp","guid"];
+
+const K="ministry1_v4",MK=["prod","res","comp","guid"];
 const ML={prod:["产量","Chǎnliàng","Production"],res:["储备","Chǔbèi","Reserve"],comp:["民意","Mínyì","Compliance"],guid:["忠诚","Zhōngchéng","Guidance"]};
-function fD(){const a=[...Array(D.length).keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function fS(){return{cp:0,mult:1,total:0,metrics:{prod:50,res:50,comp:50,guid:50},best:500,deck:fD(),idx:0,fast:false,rule:false,py:true,en:false,lastResult:null,seenIntro:false}}
-let S;try{const r=localStorage.getItem(K);S=r?JSON.parse(r):fS()}catch(e){S=fS()}
-if(!S.deck||!S.deck.length)S.deck=fD();if(typeof S.seenIntro==="undefined")S.seenIntro=false;
-function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),r1=v=>Math.round(v*10)/10;
-function cur(){if(S.idx>=S.deck.length){S.deck=fD();S.idx=0}return D[S.deck[S.idx]]}
+
+function freshDeck(shuffle){
+  const a=[...Array(D.length).keys()];
+  if(shuffle){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+  return a;
+}
+function freshState(){return{cp:0,mult:1,total:0,metrics:{prod:50,res:50,comp:50,guid:50},best:500,deck:freshDeck(false),idx:0,fast:false,rule:false,py:true,en:false,lastResult:null,seenIntro:false,vocab:[]}}
+let S;try{const r=localStorage.getItem(K);S=r?JSON.parse(r):freshState()}catch(e){S=freshState()}
+if(!S.deck||!S.deck.length)S.deck=freshDeck(false);
+if(typeof S.seenIntro==="undefined")S.seenIntro=false;
+if(!S.vocab)S.vocab=[];
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+
+// ============= AUDIO =============
+let VOICES=[];
+function loadVoices(){try{VOICES=speechSynthesis.getVoices()}catch(e){}}
+try{loadVoices();if(speechSynthesis&&speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+function speak(text){
+  if(!window.speechSynthesis){toast("Audio not supported");return}
+  try{
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="zh-CN";u.rate=0.75;
+    const zh=VOICES.find(v=>v.lang&&v.lang.startsWith("zh"));
+    if(zh)u.voice=zh;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }catch(e){toast("Audio failed")}
+}
+
+// ============= HELPERS =============
+function cur(){if(S.idx>=S.deck.length){S.deck=freshDeck(true);S.idx=0}return D[S.deck[S.idx]]}
 function mIdx(){return Math.round((S.metrics.prod+S.metrics.res+S.metrics.comp+S.metrics.guid)/4*10)}
-let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600)}
-function rTop(){$("cp").textContent=S.cp.toFixed(1);$("mult").textContent="×"+S.mult.toFixed(1);$("idx").textContent=mIdx();$("stamped").textContent=S.total;$("best").textContent=S.best;$("prestige").hidden=S.cp<80;$("pyT").checked=S.py;$("enT").checked=S.en}
-function rBars(){$("bars").innerHTML=MK.map(k=>{const[zh,py,en]=ML[k],v=S.metrics[k],c=v<25?"low":v<50?"mid":"ok";return`<div class="bar"><div class="top"><div><span class="zh">${zh}</span><span class="py">${py}</span></div><span class="num">${v}</span></div><div class="track"><div class="fill ${c}" style="width:${v}%"></div></div><div class="en">${en}</div></div>`}).join("")}
-function rGloss(){$("gloss").innerHTML=G.map(g=>`<div class="gitem"><div><span class="gz">${g[0]}</span><span class="gp">${g[1]}</span></div><div class="ge">${g[2]}</div></div>`).join("");$("hint").innerHTML=S.rule?"手册已升级。先读中文，再看拼音。四项指标必须平衡。":"先读中文。不确定时打开拼音。英文只在卡住时用。"}
-function rDoc(){const d=cur(),p=$("paper"),py=S.py?"":"display:none",en=S.en?"":"display:none";
- const head=`<div class="doc-head"><div class="doc-title">${d.t[0]}</div><div class="doc-py" style="${py}">${d.t[1]}</div><div class="doc-en" style="${en}">${d.t[2]}</div><div class="doc-meta">指导办公室 · 编号 ${String(S.total+1).padStart(3,"0")}</div></div>`;
- const lines=d.l.map(l=>`<div class="line"><div class="py" style="${py}">${l[1]}</div><div class="zh">${l[0]}</div><div class="en" style="${en}">${l[2]}</div></div>`).join("");
- if(S.lastResult){const r=S.lastResult,o=d.o[r.i],chips=MK.filter(k=>o.m[k]!==0).map(k=>{const v=o.m[k],[zh]=ML[k];return`<span class="chip ${v>0?"up":"down"}">${zh} ${v>0?"+":""}${v}</span>`}).join("");
-  p.innerHTML=head+`<div class="doc-body">${lines}</div><div class="result"><div class="stampmark">已盖章</div><div class="fb-zh">${o.f[0]}</div><div class="fb-en" style="${en}">${o.f[1]}</div><div class="deltas">${chips}</div><div class="gain">CAREER +<b>${r.gain.toFixed(1)}</b> · TOTAL <b>${S.cp.toFixed(1)}</b></div><button class="nextbtn" id="nextBtn">下一份 · NEXT →</button></div>`}
- else{p.innerHTML=head+`<div class="doc-body">${lines}</div><div class="doc-options">${d.o.map((o,i)=>`<button class="stamp" data-i="${i}"><span class="sz">${o.z}</span><span class="sp" style="${py}">${o.p}</span><span class="se" style="${en}">${o.e}</span></button>`).join("")}</div>`}
- $("counter").textContent=`#${String(S.total+1).padStart(3,"0")} · ${S.idx+1}/${S.deck.length}`}
-function render(){rTop();rBars();rGloss();rDoc()}
-function choose(i){if(S.lastResult)return;const d=cur(),o=d.o[i];if(!o)return;
- MK.forEach(k=>{S.metrics[k]=clamp(S.metrics[k]+(o.m[k]||0),0,100)});
- let g=1;if(MK.every(k=>S.metrics[k]>=25))g+=1;if(MK.every(k=>S.metrics[k]>=40))g+=1;if(S.fast)g+=0.5;g=r1(g*S.mult);
- S.cp=r1(S.cp+g);S.total++;S.lastResult={i,gain:g};const idx=mIdx();if(idx>S.best)S.best=idx;
- if(MK.some(k=>S.metrics[k]<=0))toast("警告！某项指标到 0。上级正在调查。");
- save();render()}
-function next(){S.lastResult=null;S.idx++;if(S.idx>=S.deck.length){S.deck=fD();S.idx=0}save();render()}
-function buy(w){if(w==="fast"){if(S.fast)return;if(S.cp<40){toast("需要 40 CP");return}S.cp=r1(S.cp-40);S.fast=true;toast("快印已启用 · +0.5 CP/文件")}
- else if(w==="rule"){if(S.rule)return;if(S.cp<30){toast("需要 30 CP");return}S.cp=r1(S.cp-30);S.rule=true;toast("手册已升级")}
- save();render();uBtn()}
-function uBtn(){const f=$("upFast"),r=$("upRule");f.disabled=S.fast;f.innerHTML=S.fast?"快印 FAST STAMP <span>已购</span>":"快印 FAST STAMP <span>40</span>";r.disabled=S.rule;r.innerHTML=S.rule?"手册 RULEBOOK <span>已购</span>":"手册 RULEBOOK <span>30</span>"}
-function prestige(){if(S.cp<80)return;if(!confirm("重组？失去 Career Points 和指标，获得永久 +×0.5 倍率。Stamped 和 Best 保留。"))return;S.mult=r1(S.mult+0.5);S.cp=0;S.metrics={prod:50,res:50,comp:50,guid:50};S.deck=fD();S.idx=0;S.lastResult=null;save();render();uBtn();toast("重组完成 · ×"+S.mult.toFixed(1))}
-$("paper").addEventListener("click",e=>{const b=e.target.closest(".stamp");if(b){choose(+b.dataset.i);return}if(e.target.closest(".nextbtn"))next()});
-$("pyT").addEventListener("change",e=>{S.py=e.target.checked;save();render()});
-$("enT").addEventListener("change",e=>{S.en=e.target.checked;save();render()});
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2800)}
+function parseChips(text){
+  const parts=[];const re=/\{([^|]+)\|([^}]+)\}/g;let last=0,m;
+  while((m=re.exec(text))!==null){
+    if(m.index>last)parts.push({type:"text",content:text.slice(last,m.index)});
+    parts.push({type:"word",zh:m[1],py:m[2]});
+    last=re.lastIndex;
+  }
+  if(last<text.length)parts.push({type:"text",content:text.slice(last)});
+  return parts;
+}
+function renderChips(text){
+  return parseChips(text).map(p=>{
+    if(p.type==="text")return escapeHtml(p.content);
+    return `<span class="chip" data-zh="${escapeHtml(p.zh)}"><span class="cz">${p.zh}</span><span class="cp">${p.py}</span></span>`;
+  }).join("");
+}
+function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+// ============= RENDER =============
+function rTop(){
+  $("cp").textContent=S.cp.toFixed(1);
+  $("mult").textContent="×"+S.mult.toFixed(1);
+  $("idx").textContent=mIdx();
+  $("stamped").textContent=S.total;
+  $("prestige").hidden=S.cp<80;
+  document.body.classList.toggle("no-py",!S.py);
+  document.body.classList.toggle("show-en",S.en);
+}
+function rBars(){
+  $("bars").innerHTML=MK.map(k=>{
+    const[zh,py,en]=ML[k],v=S.metrics[k],c=v<25?"low":v<50?"mid":"ok";
+    return`<div class="bar"><div class="top"><div><span class="zh">${zh}</span><span class="py">${py}</span></div><span class="num">${v}</span></div><div class="track"><div class="fill ${c}" style="width:${v}%"></div></div><div class="en">${en}</div></div>`;
+  }).join("");
+}
+function rVocab(){
+  $("vcount").textContent=S.vocab.length;
+  $("vocab").innerHTML=S.vocab.map(w=>
+    `<span class="vchip" data-zh="${escapeHtml(w[0])}"><span class="vz">${w[0]}</span><span class="vp">${w[1]}</span></span>`
+  ).join("");
+}
+function recordWords(d){
+  if(!d.newWords)return;
+  d.newWords.forEach(w=>{
+    if(!S.vocab.some(v=>v[0]===w[0])){S.vocab.push(w)}
+  });
+}
+function rDoc(){
+  const d=cur();
+  recordWords(d);
+  const p=$("paper");
+  const head=`<div class="doc-title">${d.title}</div><div class="doc-title-zh">${d.titleZh}</div>`;
+  const lines=d.lines.map(l=>{
+    const body=renderChips(l.text);
+    const en=l.en?`<div class="len">${escapeHtml(l.en)}</div>`:"";
+    return`<div class="line"><div class="ctext">${body}</div>${en}</div>`;
+  }).join("");
+  if(S.lastResult){
+    const r=S.lastResult,o=d.options[r.i];
+    const chips=MK.filter(k=>o.m[k]!==0).map(k=>{
+      const v=o.m[k],[zh]=ML[k];
+      return`<span class="dchip ${v>0?"up":"down"}">${zh} ${v>0?"+":""}${v}</span>`;
+    }).join("");
+    const fb=o.f[0],fbEn=o.f[1]||"";
+    p.innerHTML=head+lines+
+      `<div class="result"><div class="stampmark">已盖章</div>
+       <div class="fb">${escapeHtml(fb)}</div>
+       <div class="fb-en" style="${S.en?"":"display:none"}">${escapeHtml(fbEn)}</div>
+       <div class="deltas">${chips}</div>
+       <div class="gain">CAREER +<b>${r.gain.toFixed(1)}</b> · TOTAL <b>${S.cp.toFixed(1)}</b></div>
+       <button class="nextbtn" id="nextBtn">NEXT · 下一份 →</button></div>`;
+  }else{
+    const opts=d.options.map((o,i)=>{
+      const label=renderChips(o.label);
+      return`<button class="stamp" data-i="${i}"><span class="sz">${label}</span></button>`;
+    }).join("");
+    p.innerHTML=head+lines+`<div class="doc-options">${opts}</div>`;
+  }
+  $("counter").textContent=`#${String(S.total+1).padStart(3,"0")} · 文件 ${S.idx+1}/${S.deck.length}`;
+}
+function render(){rTop();rBars();rVocab();rDoc()}
+
+// ============= ACTIONS =============
+function choose(i){
+  if(S.lastResult)return;
+  const d=cur(),o=d.options[i];if(!o)return;
+  MK.forEach(k=>{S.metrics[k]=clamp(S.metrics[k]+(o.m[k]||0),0,100)});
+  let g=1;
+  if(MK.every(k=>S.metrics[k]>=25))g+=1;
+  if(MK.every(k=>S.metrics[k]>=40))g+=1;
+  if(S.fast)g+=0.5;
+  g=r1(g*S.mult);
+  S.cp=r1(S.cp+g);S.total++;S.lastResult={i,gain:g};
+  const idx=mIdx();if(idx>S.best)S.best=idx;
+  if(MK.some(k=>S.metrics[k]<=0))toast("警告！某项指标到 0。上级正在调查。");
+  save();render();
+}
+function next(){S.lastResult=null;S.idx++;if(S.idx>=S.deck.length){S.deck=freshDeck(true);S.idx=0}save();render()}
+function buy(w){
+  if(w==="fast"){if(S.fast)return;if(S.cp<40){toast("需要 40 CP");return}S.cp=r1(S.cp-40);S.fast=true;toast("快印已启用 · +0.5 CP/文件")}
+  else if(w==="rule"){if(S.rule)return;if(S.cp<30){toast("需要 30 CP");return}S.cp=r1(S.cp-30);S.rule=true;toast("手册已升级")}
+  save();render();uBtn();
+}
+function uBtn(){
+  const f=$("upFast"),r=$("upRule");
+  f.disabled=S.fast;f.innerHTML=S.fast?"快印 FAST STAMP <span>已购</span>":"快印 FAST STAMP <span>40</span>";
+  r.disabled=S.rule;r.innerHTML=S.rule?"手册 RULEBOOK <span>已购</span>":"手册 RULEBOOK <span>30</span>";
+}
+function prestige(){
+  if(S.cp<80)return;
+  if(!confirm("重组？失去 Career Points 和指标，获得永久 +×0.5 倍率。Stamped 和 Best 保留。"))return;
+  S.mult=r1(S.mult+0.5);S.cp=0;S.metrics={prod:50,res:50,comp:50,guid:50};S.deck=freshDeck(true);S.idx=0;S.lastResult=null;
+  save();render();uBtn();toast("重组完成 · ×"+S.mult.toFixed(1));
+}
+
+// ============= EVENTS =============
+document.addEventListener("click",e=>{
+  const chip=e.target.closest("[data-zh]");
+  if(chip){speak(chip.dataset.zh);e.stopPropagation();return}
+},true);
+$("paper").addEventListener("click",e=>{
+  const btn=e.target.closest(".stamp");
+  if(btn){choose(+btn.dataset.i);return}
+  if(e.target.closest(".nextbtn"))next();
+});
+$("pyT").addEventListener("change",e=>{S.py=e.target.checked;save();rTop()});
+$("enT").addEventListener("change",e=>{S.en=e.target.checked;save();rTop()});
 $("upFast").addEventListener("click",()=>buy("fast"));
 $("upRule").addEventListener("click",()=>buy("rule"));
 $("prestige").addEventListener("click",prestige);
 $("helpBtn").addEventListener("click",()=>$("modal").classList.add("show"));
 $("beginBtn").addEventListener("click",()=>{$("modal").classList.remove("show");S.seenIntro=true;save()});
-function init(){if(!S.seenIntro)$("modal").classList.add("show");render();uBtn()}
+
+function init(){
+  if(!S.seenIntro)$("modal").classList.add("show");
+  render();uBtn();
+}
 init();
 </script>
 </body>
